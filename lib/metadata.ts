@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
 const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://itecweb.net").replace(/\/+$/, "");
-const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+const GOOGLE_SITE_VERIFICATION =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+  "jA6hbq08j_BCX2mkqT56-RntDMSe_xpHABCJmGCYtEs";
 
 interface GenerateMetadataOptions {
   title: string;
@@ -32,6 +34,8 @@ export function generatePageMetadata({
   const canonicalUrl = normalizedSlug ? `${BASE_URL}/${normalizedSlug}` : BASE_URL;
   const defaultAlternates = {
     "fr-MA": canonicalUrl,
+    "fr-FR": canonicalUrl,
+    "fr-BE": canonicalUrl,
     "x-default": canonicalUrl,
   };
 

@@ -12,9 +12,9 @@ export const localBusinessSchema = {
   "url": "https://itecweb.net",
   "logo": {
     "@type": "ImageObject",
-    "url": "https://itecweb.net/logo.png",
-    "width": 300,
-    "height": 60,
+    "url": "https://itecweb.net/logo.svg",
+    "width": 900,
+    "height": 243,
   },
   "image": "https://itecweb.net/og/home-og.jpg",
   "telephone": "+212660454557",
@@ -46,7 +46,6 @@ export const localBusinessSchema = {
     "name": "Ezzahraoui Ayoub",
     "jobTitle": "Fondateur & Expert en Transformation Digitale",
     "url": "https://itecweb.net/a-propos",
-    "sameAs": ["https://www.linkedin.com/in/ezzahraoui-ayoub"],
   },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -60,9 +59,8 @@ export const localBusinessSchema = {
     ],
   },
   "sameAs": [
-    "https://www.linkedin.com/company/itecweb",
-    "https://www.facebook.com/itecweb",
-    "https://www.instagram.com/itecweb",
+    "https://web.facebook.com/itecwebs/",
+    "https://www.instagram.com/itecwebs",
   ],
 };
 
@@ -104,10 +102,7 @@ export const personSchema = {
     addressLocality: "Rabat",
     addressCountry: "MA",
   },
-  sameAs: [
-    "https://www.linkedin.com/in/ezzahraoui-ayoub",
-    "https://itecweb.net",
-  ],
+  sameAs: ["https://itecweb.net"],
   knowsAbout: [
     "Développement Web",
     "SaaS",
@@ -171,7 +166,7 @@ export function articleSchema(post: {
       name: "I TEC WEB",
       logo: {
         "@type": "ImageObject",
-        url: "https://itecweb.net/logo.png",
+        url: "https://itecweb.net/logo.svg",
       },
     },
     image: post.image || "https://itecweb.net/og/blog-og.jpg",

@@ -1,8 +1,0 @@
-{
-  "/creation-site-web-rabat/page": "app/creation-site-web-rabat/page.js",
-  "/page": "app/page.js",
-  "/crm-sur-mesure-maroc/page": "app/crm-sur-mesure-maroc/page.js",
-  "/design-graphique-rabat/page": "app/design-graphique-rabat/page.js",
-  "/blog/[slug]/page": "app/blog/[slug]/page.js",
-  "/_not-found/page": "app/_not-found/page.js"
-}

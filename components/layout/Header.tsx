@@ -180,13 +180,14 @@ export default function Header() {
                   id="services-menu"
                   onMouseEnter={openServicesMenu}
                   onMouseLeave={scheduleCloseServicesMenu}
-                  className={`absolute left-1/2 top-full z-50 mt-2 w-[680px] -translate-x-1/2 rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-[0_26px_60px_-40px_rgba(15,23,42,0.45)] backdrop-blur-xl transition-all duration-200 ${
+                  className={`absolute left-1/2 top-full z-50 w-[680px] -translate-x-1/2 pt-2 transition-all duration-200 ${
                     servicesOpen
                       ? "pointer-events-auto translate-y-0 opacity-100"
                       : "pointer-events-none -translate-y-1 opacity-0"
                   }`}
                 >
-                  <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-4">
+                  <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-[0_26px_60px_-40px_rgba(15,23,42,0.45)] backdrop-blur-xl">
+                    <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-4">
                     <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400">
                       Expertises Growth
                     </p>
@@ -197,28 +198,29 @@ export default function Header() {
                       Voir toutes les offres
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {services.map((service) => {
-                      const Icon = service.icon;
-                      return (
-                        <Link
-                          key={service.href}
-                          href={service.href}
-                          className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-primary-50"
-                        >
-                          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
-                            <Icon className="h-4 w-4" aria-hidden="true" />
-                          </div>
-                          <div>
-                            <p className="text-sm font-semibold leading-snug text-dark">
-                              {service.title}
-                            </p>
-                            <p className="mt-0.5 text-xs text-slate-500">{service.desc}</p>
-                          </div>
-                        </Link>
-                      );
-                    })}
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      {services.map((service) => {
+                        const Icon = service.icon;
+                        return (
+                          <Link
+                            key={service.href}
+                            href={service.href}
+                            className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-primary-50"
+                          >
+                            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+                              <Icon className="h-4 w-4" aria-hidden="true" />
+                            </div>
+                            <div>
+                              <p className="text-sm font-semibold leading-snug text-dark">
+                                {service.title}
+                              </p>
+                              <p className="mt-0.5 text-xs text-slate-500">{service.desc}</p>
+                            </div>
+                          </Link>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
               </div>

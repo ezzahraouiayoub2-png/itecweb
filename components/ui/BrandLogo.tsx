@@ -1,9 +1,43 @@
-import Image from "next/image";
-
 interface BrandLogoProps {
   variant?: "light" | "dark";
   size?: "sm" | "md";
   showTagline?: boolean;
+}
+
+function LogoMark({ light, size }: { light: boolean; size: "sm" | "md" }) {
+  const boxSize = size === "sm" ? "h-8 w-8" : "h-10 w-10";
+
+  return (
+    <span
+      className={`relative inline-flex ${boxSize} items-center justify-center overflow-hidden rounded-xl border ${
+        light ? "border-white/20 bg-white/10" : "border-slate-200/80 bg-slate-50"
+      }`}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 64 64" className="h-[88%] w-[88%]" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="rocketGradient" x1="12" y1="54" x2="52" y2="10" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#1D4ED8" />
+            <stop offset="1" stopColor="#06B6D4" />
+          </linearGradient>
+          <radialGradient id="glowGradient" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32 40) rotate(90) scale(20)">
+            <stop stopColor="#38BDF8" stopOpacity="0.35" />
+            <stop offset="1" stopColor="#38BDF8" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <circle cx="32" cy="40" r="20" fill="url(#glowGradient)" />
+        <circle cx="32" cy="40" r="16" stroke="url(#rocketGradient)" strokeWidth="4" />
+        <circle cx="32" cy="40" r="9" stroke="url(#rocketGradient)" strokeWidth="3" opacity="0.9" />
+
+        <path
+          d="M31.2 9.8C31.5 8.7 33 8.7 33.3 9.8L35.5 18.2L40.8 23.6C41.6 24.4 41 25.8 39.9 25.8H36.8L33.8 39.6C33.5 40.7 32 40.8 31.6 39.7L27.8 25.8H24.7C23.6 25.8 23 24.4 23.8 23.6L29.1 18.2L31.2 9.8Z"
+          fill="url(#rocketGradient)"
+        />
+        <circle cx="33.4" cy="15.8" r="2.2" fill="#BAE6FD" fillOpacity="0.85" />
+      </svg>
+    </span>
+  );
 }
 
 export default function BrandLogo({
@@ -12,31 +46,13 @@ export default function BrandLogo({
   showTagline = false,
 }: BrandLogoProps) {
   const isLight = variant === "light";
-  const iconSize = size === "sm" ? 34 : 42;
   const titleSize = size === "sm" ? "text-[0.95rem]" : "text-[1.06rem]";
 
   return (
-    <div className="inline-flex items-center gap-3">
-      <div
-        className={`relative overflow-hidden rounded-xl border ${
-          isLight
-            ? "border-white/20 bg-white/10"
-            : "border-slate-200/80 bg-white"
-        }`}
-        style={{ width: iconSize, height: iconSize }}
-        aria-hidden="true"
-      >
-        <Image
-          src="/logo-mark.png"
-          alt=""
-          width={420}
-          height={420}
-          className="h-full w-full object-contain p-1"
-          priority={size === "md"}
-        />
-      </div>
+    <span className="inline-flex items-center gap-3">
+      <LogoMark light={isLight} size={size} />
 
-      <div className="flex min-w-0 flex-col leading-none">
+      <span className="flex min-w-0 flex-col leading-none">
         <span
           className={`font-heading font-extrabold tracking-[0.08em] ${titleSize} ${
             isLight ? "text-white" : "text-ink"
@@ -53,7 +69,7 @@ export default function BrandLogo({
             Growth & Digital Systems
           </span>
         )}
-      </div>
-    </div>
+      </span>
+    </span>
   );
 }

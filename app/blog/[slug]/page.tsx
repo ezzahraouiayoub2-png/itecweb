@@ -26,20 +26,17 @@ export async function generateMetadata({
 
   const metaMap: Record<string, { title: string; description: string }> = {
     "choisir-agence-web-rabat": {
-      title:
-        "Comment choisir son agence web à Rabat en 2026 : guide complet | I TEC WEB",
+      title: "Choisir une agence web à Rabat en 2026 | I TEC WEB",
       description:
         "Critères essentiels, questions à poser et grille tarifaire pour choisir la meilleure agence web à Rabat. Guide expert par I TEC WEB.",
     },
     "cout-creation-site-web-maroc": {
-      title:
-        "Prix création site web Maroc 2026 – Tarifs site vitrine, e-commerce, SaaS | I TEC WEB",
+      title: "Prix site web Maroc 2026 : guide des tarifs | I TEC WEB",
       description:
         "Tableau complet des coûts de création de site web au Maroc en 2026 : site vitrine, e-commerce, SaaS et CRM. Fourchettes MAD et conseils budget.",
     },
     "saas-vs-logiciel-sur-mesure-maroc": {
-      title:
-        "SaaS vs Logiciel sur Mesure au Maroc 2026 : quel choix pour votre entreprise ? | I TEC WEB",
+      title: "SaaS vs sur mesure au Maroc : guide 2026 | I TEC WEB",
       description:
         "Comparatif complet SaaS vs développement sur mesure pour les entreprises marocaines. Tableau comparatif, coûts, délais et recommandations d'experts.",
     },
@@ -103,7 +100,7 @@ function AgenceWebRabatContent() {
 
       <h3>Références et témoignages clients</h3>
       <p>
-        Les avis Google, les témoignages sur LinkedIn et les études de cas publiées sont des sources d&apos;information précieuses. N&apos;hésitez pas à contacter directement d&apos;anciens clients pour obtenir un retour d&apos;expérience authentique. Posez-leur des questions spécifiques : les délais ont-ils été respectés ? Le résultat final correspond-il aux attentes initiales ? Le support post-livraison est-il réactif ?
+        Les avis Google, les témoignages clients et les études de cas publiées sont des sources d&apos;information précieuses. N&apos;hésitez pas à contacter directement d&apos;anciens clients pour obtenir un retour d&apos;expérience authentique. Posez-leur des questions spécifiques : les délais ont-ils été respectés ? Le résultat final correspond-il aux attentes initiales ? Le support post-livraison est-il réactif ?
       </p>
 
       <h3>Communication et réactivité</h3>

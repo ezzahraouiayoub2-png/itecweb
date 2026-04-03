@@ -160,7 +160,7 @@ export const googleAdsFaqs: FAQ[] = [
   {
     question: "Gérez-vous aussi les publicités sur Facebook et Instagram ?",
     answer:
-      "Oui, nous gérons les campagnes Social Ads sur Facebook, Instagram, LinkedIn et TikTok. Nous créons les visuels, rédigeons les textes et ciblons les audiences les plus qualifiées pour votre activité. Une stratégie multicanal Google Ads + Social Ads offre généralement les meilleurs résultats.",
+      "Oui, nous gérons les campagnes Social Ads sur Facebook, Instagram, TikTok et YouTube. Nous créons les visuels, rédigeons les textes et ciblons les audiences les plus qualifiées pour votre activité. Une stratégie multicanal Google Ads + Social Ads offre généralement les meilleurs résultats.",
   },
   {
     question: "Combien de temps faut-il pour voir des résultats avec Google Ads ?",

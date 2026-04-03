@@ -21,15 +21,15 @@ const syne = Syne({
   display: "swap",
 });
 
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-const hasValidGaMeasurementId =
-  Boolean(GA_MEASUREMENT_ID) && !GA_MEASUREMENT_ID?.includes("XXXX");
+const GA_MEASUREMENT_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-BMVK05P873";
+const GOOGLE_SITE_VERIFICATION =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+  "jA6hbq08j_BCX2mkqT56-RntDMSe_xpHABCJmGCYtEs";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://itecweb.net"),
-  title: {
-    default: "Agence Web & Digitale 360° Rabat – I TEC WEB",
-  },
+  title: "Agence Web & Digitale 360° Rabat – I TEC WEB",
   description:
     "I TEC WEB, agence digitale 360° à Rabat. Création de sites web, développement SaaS et CRM sur mesure, marketing digital SEO/SEA orienté ROI. Devis gratuit sous 24h.",
   openGraph: {
@@ -45,14 +45,17 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/logo-mark.png", type: "image/png" }],
-    shortcut: "/logo-mark.png",
-    apple: [{ url: "/logo-mark.png", type: "image/png" }],
+    icon: [{ url: "/logo-mark.svg", type: "image/svg+xml" }],
+    shortcut: "/logo-mark.svg",
+    apple: [{ url: "/logo-mark.svg", type: "image/svg+xml" }],
   },
   twitter: {
     card: "summary_large_image",
     site: "@itecweb",
     creator: "@itecweb",
+  },
+  verification: {
+    google: GOOGLE_SITE_VERIFICATION,
   },
 };
 
@@ -68,33 +71,28 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${inter.variable} ${syne.variable}`}>
       <head>
-        {hasValidGaMeasurementId && (
-          <link rel="preconnect" href="https://www.googletagmanager.com" />
-        )}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
         <SchemaOrg schema={localBusinessSchema} />
         <SchemaOrg schema={webSiteSchema} />
       </head>
       <body className="font-sans bg-white text-dark">
-        {hasValidGaMeasurementId && GA_MEASUREMENT_ID && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-              strategy="afterInteractive"
-            />
-            <Script
-              id="ga-init"
-              strategy="afterInteractive"
-              dangerouslySetInnerHTML={{
-                __html: `
-                  window.dataLayer = window.dataLayer || [];
-                  function gtag(){dataLayer.push(arguments);}
-                  gtag('js', new Date());
-                  gtag('config', '${GA_MEASUREMENT_ID}', { page_path: window.location.pathname });
-                `,
-              }}
-            />
-          </>
-        )}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script
+          id="ga-init"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${GA_MEASUREMENT_ID}');
+            `,
+          }}
+        />
         <a href="#main-content" className="skip-link">
           Aller au contenu principal
         </a>

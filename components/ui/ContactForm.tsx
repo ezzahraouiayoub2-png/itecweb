@@ -6,6 +6,32 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Send, CheckCircle, AlertCircle } from "lucide-react";
 
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xkopqqae";
+
+const projectLabels: Record<string, string> = {
+  "site-web": "Creation de site web",
+  saas: "Developpement SaaS",
+  crm: "CRM sur mesure",
+  marketing: "Marketing digital (SEO/SEA)",
+  design: "Design graphique",
+  autre: "Autre",
+};
+
+const budgetLabels: Record<string, string> = {
+  "moins-5000": "Moins de 5 000 MAD",
+  "5000-15000": "5 000 - 15 000 MAD",
+  "15000-50000": "15 000 - 50 000 MAD",
+  "plus-50000": "Plus de 50 000 MAD",
+  "a-definir": "A definir ensemble",
+};
+
+const deadlineLabels: Record<string, string> = {
+  urgent: "Urgent (moins de 2 semaines)",
+  "1-mois": "Dans le mois",
+  "2-3-mois": "2 a 3 mois",
+  flexible: "Flexible",
+};
+
 const contactSchema = z.object({
   prenom: z.string().min(2, "Prénom requis (2 caractères minimum)"),
   nom: z.string().min(2, "Nom requis (2 caractères minimum)"),
@@ -21,6 +47,7 @@ const contactSchema = z.object({
     required_error: "Veuillez sélectionner un délai",
   }),
   message: z.string().min(20, "Message trop court (20 caractères minimum)"),
+  company: z.string().max(0).optional(),
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
@@ -39,10 +66,24 @@ export default function ContactForm() {
 
   async function onSubmit(data: ContactFormData) {
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: `${data.prenom} ${data.nom}`.trim(),
+          email: data.email,
+          telephone: data.telephone || "Non renseigne",
+          typeProjet: projectLabels[data.typeProjet],
+          budget: budgetLabels[data.budget],
+          delai: deadlineLabels[data.delai],
+          message: data.message,
+          source: "Website Contact Form",
+          _subject: `Nouveau lead - ${projectLabels[data.typeProjet]}`,
+          _gotcha: data.company || "",
+        }),
       });
       if (res.ok) {
         setStatus("success");
@@ -79,6 +120,15 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+      <input
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        className="hidden"
+        aria-hidden="true"
+        {...register("company")}
+      />
+
       {/* Name row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>

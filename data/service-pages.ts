@@ -804,7 +804,7 @@ export const servicePages: ServicePageData[] = [
       {
         question: "Proposez-vous du design pour les réseaux sociaux ?",
         answer:
-          "Oui, nous fournissons des templates pour Instagram, Facebook et LinkedIn afin de garder une cohérence visuelle."
+          "Oui, nous fournissons des templates pour Instagram, Facebook et TikTok afin de garder une cohérence visuelle."
       },
       {
         question: "Combien de temps prend un projet d'identité visuelle ?",

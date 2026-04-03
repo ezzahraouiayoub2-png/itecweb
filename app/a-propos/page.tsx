@@ -14,7 +14,8 @@ import {
   Users,
   CheckCircle,
   ArrowRight,
-  Linkedin,
+  Facebook,
+  Instagram,
 } from "lucide-react";
 import Breadcrumb from "@/components/seo/Breadcrumb";
 import CTASection from "@/components/ui/CTASection";
@@ -311,14 +312,24 @@ export default function AProposPage() {
                 </p>
                 <div className="mt-6 flex flex-wrap gap-4">
                   <a
-                    href="https://www.linkedin.com/in/ezzahraoui-ayoub"
+                    href="https://web.facebook.com/itecwebs/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-secondary"
-                    aria-label="LinkedIn d'Ezzahraoui Ayoub"
+                    aria-label="Facebook de I TEC WEB"
                   >
-                    <Linkedin className="w-4 h-4" aria-hidden="true" />
-                    LinkedIn
+                    <Facebook className="w-4 h-4" aria-hidden="true" />
+                    Facebook
+                  </a>
+                  <a
+                    href="https://www.instagram.com/itecwebs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary"
+                    aria-label="Instagram de I TEC WEB"
+                  >
+                    <Instagram className="w-4 h-4" aria-hidden="true" />
+                    Instagram
                   </a>
                   <Link href="/contact" className="btn-primary">
                     Contacter l&apos;agence
