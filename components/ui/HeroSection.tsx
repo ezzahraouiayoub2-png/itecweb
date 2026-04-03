@@ -32,15 +32,15 @@ export default function HeroSection({
 }: HeroSectionProps) {
   return (
     <section
-      className="relative overflow-hidden bg-gradient-to-br from-dark via-[#0F172A] to-[#0B1220]"
+      className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] to-[#1E1B4B]"
       aria-labelledby="hero-heading"
     >
       <div
-        className="absolute -top-40 -right-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.45)_0%,transparent_65%)] blur-2xl"
+        className="absolute -top-40 -right-32 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.28)_0%,transparent_70%)] blur-2xl"
         aria-hidden="true"
       />
       <div
-        className="absolute -bottom-32 -left-20 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.35)_0%,transparent_70%)] blur-2xl"
+        className="absolute -bottom-32 -left-20 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.2)_0%,transparent_72%)] blur-2xl"
         aria-hidden="true"
       />
       <div className="container-max relative z-10 py-24 md:py-32">

@@ -100,13 +100,9 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-dark via-[#0B1220] to-[#0F1C35] pb-24 pt-24 md:pb-32 md:pt-32">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] to-[#1E1B4B] pb-24 pt-24 md:pb-32 md:pt-32">
         <div
-          className="absolute -top-44 left-1/2 h-[640px] w-[640px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(31,62,255,0.34)_0%,transparent_68%)]"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute -bottom-32 right-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(0,212,255,0.2)_0%,transparent_70%)]"
+          className="absolute -top-40 left-1/2 h-[620px] w-[620px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.28)_0%,transparent_70%)]"
           aria-hidden="true"
         />
 
@@ -115,15 +111,15 @@ export default function HomePage() {
             <div>
               <span className="section-label mb-6 inline-flex text-white/70">
                 <span className="inline-block h-px w-6 bg-primary" aria-hidden="true" />
-                Growth Marketing Agency - Rabat
+                Agence Digitale 360° - Rabat
               </span>
               <h1 className="mb-6 font-heading text-4xl font-black leading-[1.03] text-white md:text-6xl">
-                Nous transformons votre acquisition digitale en croissance mesurable.
+                Votre Agence Digitale 360° à Rabat – Sites Web, SaaS, CRM & Marketing ROI
               </h1>
               <p className="mb-9 max-w-2xl text-lg leading-relaxed text-slate-300 md:text-xl">
-                I TEC WEB conçoit des systèmes complets de performance: web, SEO, Paid Media,
-                SaaS, CRM et tracking. Objectif: plus de leads qualifiés, un meilleur ROAS et
-                une croissance durable.
+                I TEC WEB transforme vos idées en solutions digitales performantes. Création de
+                sites web, développement SaaS, CRM sur mesure et marketing digital orienté
+                résultats.
               </p>
 
               <div className="mb-10 flex flex-wrap items-center gap-4">
