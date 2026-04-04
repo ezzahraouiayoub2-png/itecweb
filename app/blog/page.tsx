@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Clock, Calendar, User, Tag } from "lucide-react";
 import Breadcrumb from "@/components/seo/Breadcrumb";
-import { blogPosts } from "@/data/blog-posts";
+import { getAllBlogPosts } from "@/lib/blog";
 import { generatePageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,14 +22,6 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const categories = [
-  "Tous les articles",
-  "Conseils Digitaux",
-  "Tarifs & Budget",
-  "Développement",
-  "SEO & Marketing",
-];
-
 const relatedServices = [
   { label: "Création de site web à Rabat", href: "/creation-site-web-rabat" },
   { label: "Développement SaaS au Maroc", href: "/developpement-saas-maroc" },
@@ -46,7 +38,13 @@ const categoryColors: Record<string, string> = {
   "SEO & Marketing": "bg-orange-100 text-orange-700",
 };
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const blogPosts = await getAllBlogPosts();
+  const categories = [
+    "Tous les articles",
+    ...Array.from(new Set(blogPosts.map((post) => post.category))),
+  ];
+
   return (
     <div className="min-h-screen bg-light">
       {/* Hero */}

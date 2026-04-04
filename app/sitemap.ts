@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
-import { blogPosts } from "@/data/blog-posts";
 import { caseStudies } from "@/data/case-studies";
+import { getAllBlogPosts } from "@/lib/blog";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  const blogPosts = await getAllBlogPosts();
 
   const staticPagesBase = [
     { url: "https://itecweb.net", changeFrequency: "weekly", priority: 1.0 },

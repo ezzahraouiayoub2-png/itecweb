@@ -6,17 +6,24 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "sanity": "sanity",
+    "seed:sanity:first-post": "node scripts/seed-sanity-first-post.mjs"
   },
   "dependencies": {
+    "@hookform/resolvers": "3.9.0",
+    "@portabletext/react": "^3.2.1",
+    "@sanity/image-url": "^1.1.0",
+    "framer-motion": "11.3.8",
+    "groq": "^3.48.0",
+    "lucide-react": "0.414.0",
     "next": "14.2.5",
+    "next-sanity": "^8.5.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "framer-motion": "11.3.8",
-    "lucide-react": "0.414.0",
     "react-hook-form": "7.52.1",
-    "zod": "3.23.8",
-    "@hookform/resolvers": "3.9.0"
+    "sanity": "^3.47.1",
+    "zod": "3.23.8"
   },
   "devDependencies": {
     "@types/node": "20.14.10",

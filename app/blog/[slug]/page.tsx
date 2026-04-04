@@ -2,17 +2,20 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { ArrowRight, ArrowLeft, Clock, Calendar, User, Tag } from "lucide-react";
 import Breadcrumb from "@/components/seo/Breadcrumb";
 import SchemaOrg from "@/components/seo/SchemaOrg";
-import { blogPosts } from "@/data/blog-posts";
-import { articleSchema, breadcrumbSchema } from "@/lib/schemas";
+import { faqSchema, articleSchema, breadcrumbSchema } from "@/lib/schemas";
+import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog";
+import { urlForImage } from "@/lib/sanity/image";
 import { generatePageMetadata } from "@/lib/metadata";
 
 // ─── Static Params ────────────────────────────────────────────────────────────
 
-export function generateStaticParams() {
-  return blogPosts.map((post) => ({ slug: post.slug }));
+export async function generateStaticParams() {
+  const posts = await getAllBlogPosts();
+  return posts.map((post) => ({ slug: post.slug }));
 }
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
@@ -22,7 +25,7 @@ export async function generateMetadata({
 }: {
   params: { slug: string };
 }): Promise<Metadata> {
-  const post = blogPosts.find((p) => p.slug === params.slug);
+  const post = await getBlogPostBySlug(params.slug);
   if (!post) return {};
 
   const metaMap: Record<string, { title: string; description: string }> = {
@@ -59,20 +62,34 @@ export async function generateMetadata({
   };
 
   const meta = metaMap[params.slug] ?? {
-    title: post.title,
-    description: post.excerpt,
+    title: post.seo?.metaTitle || post.title,
+    description: post.seo?.metaDescription || post.excerpt,
   };
   const base = generatePageMetadata({
     title: meta.title,
     description: meta.description,
     slug: `blog/${params.slug}`,
-    ogImage: post.image || "/og/blog-og.jpg",
+    ogImage:
+      (post.seo?.ogImage
+        ? urlForImage(post.seo.ogImage)?.width(1200).height(630).url()
+        : null) ||
+      (post.mainImage
+        ? urlForImage(post.mainImage)?.width(1200).height(630).url()
+        : null) ||
+      post.image ||
+      "/og/blog-og.jpg",
     ogImageAlt: post.title,
     type: "article",
   });
 
   return {
     ...base,
+    alternates: post.seo?.canonicalUrl
+      ? {
+          ...base.alternates,
+          canonical: post.seo.canonicalUrl,
+        }
+      : base.alternates,
     openGraph: {
       ...base.openGraph,
       type: "article",
@@ -81,7 +98,139 @@ export async function generateMetadata({
       modifiedTime: post.modifiedAt,
       authors: [post.author],
     },
+    robots:
+      post.seo?.noIndex === true
+        ? {
+            index: false,
+            follow: false,
+            googleBot: { index: false, follow: false },
+          }
+        : base.robots,
   };
+}
+
+const portableTextComponents: PortableTextComponents = {
+  types: {
+    image: ({ value }) => {
+      const image = urlForImage(value)
+        ?.width(1400)
+        .height(840)
+        .fit("max")
+        .url();
+
+      if (!image) return null;
+
+      return (
+        <figure className="my-8 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <Image
+            src={image}
+            alt={value.alt || "Illustration d'article"}
+            width={1400}
+            height={840}
+            className="h-auto w-full"
+            loading="lazy"
+            sizes="(max-width: 1024px) 100vw, 880px"
+          />
+          {value.caption && (
+            <figcaption className="px-4 py-3 text-sm text-slate-600">
+              {value.caption}
+            </figcaption>
+          )}
+        </figure>
+      );
+    },
+  },
+  block: {
+    h2: ({ children }) => (
+      <h2 className="mt-10 text-2xl font-heading font-bold text-dark">{children}</h2>
+    ),
+    h3: ({ children }) => (
+      <h3 className="mt-8 text-xl font-heading font-semibold text-dark">{children}</h3>
+    ),
+    normal: ({ children }) => (
+      <p className="text-gray-700 leading-relaxed mb-4">{children}</p>
+    ),
+    blockquote: ({ children }) => (
+      <blockquote className="my-6 rounded-r-xl border-l-4 border-primary bg-primary-50 px-5 py-4 italic text-slate-700">
+        {children}
+      </blockquote>
+    ),
+  },
+  list: {
+    bullet: ({ children }) => (
+      <ul className="mb-6 ml-6 list-disc space-y-2 text-gray-700">{children}</ul>
+    ),
+    number: ({ children }) => (
+      <ol className="mb-6 ml-6 list-decimal space-y-2 text-gray-700">{children}</ol>
+    ),
+  },
+  marks: {
+    link: ({ value, children }) => {
+      const href = value?.href || "#";
+      const isExternal = href.startsWith("http");
+      return (
+        <a
+          href={href}
+          className="text-primary font-medium underline underline-offset-4 hover:text-primary-700"
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
+        >
+          {children}
+        </a>
+      );
+    },
+  },
+};
+
+function SanityArticleContent({
+  body,
+  faq,
+  mainImage,
+}: {
+  body: unknown[];
+  faq?: { question: string; answer: string }[];
+  mainImage?: { alt?: string };
+}) {
+  const coverImage = urlForImage(mainImage)
+    ?.width(1400)
+    .height(840)
+    .fit("max")
+    .url();
+
+  return (
+    <div className="prose-content">
+      {coverImage && (
+        <figure className="my-2 mb-8 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <Image
+            src={coverImage}
+            alt={mainImage?.alt || "Image de couverture de l'article"}
+            width={1400}
+            height={840}
+            className="h-auto w-full"
+            priority
+            sizes="(max-width: 1024px) 100vw, 880px"
+          />
+        </figure>
+      )}
+      <PortableText value={body as never} components={portableTextComponents} />
+      {faq && faq.length > 0 && (
+        <>
+          <h2>FAQ - Questions frequentes</h2>
+          <div className="space-y-5 my-6">
+            {faq.map((item) => (
+              <div
+                key={item.question}
+                className="bg-gray-50 rounded-xl p-5 border border-gray-200"
+              >
+                <h3 className="font-semibold text-dark mb-2 text-base">{item.question}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed">{item.answer}</p>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
 }
 
 // ─── Article Contents ─────────────────────────────────────────────────────────
@@ -1214,11 +1363,14 @@ function ArticleContent({ slug }: { slug: string }) {
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = blogPosts.find((p) => p.slug === params.slug);
+export default async function BlogPostPage({ params }: { params: { slug: string } }) {
+  const [post, allPosts] = await Promise.all([
+    getBlogPostBySlug(params.slug),
+    getAllBlogPosts(),
+  ]);
   if (!post) notFound();
 
-  const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug);
+  const relatedPosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 4);
 
   const relatedServices = [
     { label: "Création de site web à Rabat", href: "/creation-site-web-rabat" },
@@ -1238,13 +1390,23 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     slug: post.slug,
     publishedAt: post.publishedAt,
     modifiedAt: post.modifiedAt,
-    image: post.image,
+    image:
+      (post.seo?.ogImage
+        ? urlForImage(post.seo.ogImage)?.width(1200).height(630).url()
+        : null) ||
+      (post.mainImage
+        ? urlForImage(post.mainImage)?.width(1200).height(630).url()
+        : null) ||
+      post.image,
   });
+
+  const faqItems = post.faq?.filter((item) => item.question && item.answer) || [];
 
   return (
     <div className="min-h-screen bg-light">
       <SchemaOrg schema={schema} />
       <SchemaOrg schema={breadcrumbSchema(breadcrumbItems)} />
+      {faqItems.length > 0 && <SchemaOrg schema={faqSchema(faqItems)} />}
 
       {/* Hero */}
       <section className="bg-gradient-to-br from-dark via-[#0B1220] to-[#111827] py-14 md:py-20">
@@ -1304,7 +1466,15 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           {/* Article */}
           <article className="lg:flex-1 min-w-0">
             <div className="card p-6 md:p-10 article-body">
-              <ArticleContent slug={post.slug} />
+              {post.source === "sanity" && post.body ? (
+                <SanityArticleContent
+                  body={post.body}
+                  faq={faqItems}
+                  mainImage={post.mainImage}
+                />
+              ) : (
+                <ArticleContent slug={post.slug} />
+              )}
             </div>
 
             {/* Tags */}
