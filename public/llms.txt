@@ -1,0 +1,80 @@
+I TEC WEB
+Website: https://www.itecweb.net
+Type: Agence Digitale 360° (Rabat, Maroc)
+Primary language: French
+
+Main navigation:
+- https://www.itecweb.net/
+- https://www.itecweb.net/services
+- https://www.itecweb.net/creation-site-web-rabat
+- https://www.itecweb.net/developpement-saas-maroc
+- https://www.itecweb.net/crm-sur-mesure-maroc
+- https://www.itecweb.net/agence-seo-rabat
+- https://www.itecweb.net/agence-google-ads-maroc
+- https://www.itecweb.net/design-graphique-rabat
+- https://www.itecweb.net/realisations
+- https://www.itecweb.net/blog
+- https://www.itecweb.net/a-propos
+- https://www.itecweb.net/contact
+- https://www.itecweb.net/faq-agence-web-rabat
+- https://www.itecweb.net/mentions-legales
+- https://www.itecweb.net/politique-de-confidentialite
+- https://www.itecweb.net/cgu
+
+Homepage core content:
+H1: Votre Agence Digitale 360° à Rabat – Sites Web, SaaS, CRM & Marketing ROI
+Subtitle: I TEC WEB transforme vos idées en solutions digitales performantes. Création de sites web, développement SaaS, CRM sur mesure et marketing digital orienté résultats.
+
+Primary CTAs:
+- Demander un audit croissance: https://www.itecweb.net/contact
+- Voir les résultats: https://www.itecweb.net/realisations
+- Réserver un audit: https://www.itecweb.net/contact
+- WhatsApp: https://wa.me/212660454557?text=Bonjour%20I%20TEC%20WEB%2C%20je%20souhaite%20un%20devis%20gratuit%20pour%20mon%20projet%20digital.
+
+Services summary:
+1) Création de sites web
+   - URL: https://www.itecweb.net/creation-site-web-rabat
+   - Description: Sites vitrines, e-commerce et portails premium.
+2) Développement SaaS
+   - URL: https://www.itecweb.net/developpement-saas-maroc
+   - Description: Produits cloud évolutifs et sécurisés.
+3) CRM sur mesure
+   - URL: https://www.itecweb.net/crm-sur-mesure-maroc
+   - Description: Pipeline, automatisations et reporting.
+4) SEO & Growth Marketing
+   - URL: https://www.itecweb.net/agence-seo-rabat
+   - Description: Trafic qualifié et acquisition rentable.
+5) Google Ads & Social Ads
+   - URL: https://www.itecweb.net/agence-google-ads-maroc
+   - Description: Campagnes pilotées au ROAS.
+6) Design graphique
+   - URL: https://www.itecweb.net/design-graphique-rabat
+   - Description: Identité visuelle et assets de marque.
+
+Case studies:
+- E-commerce / Mode
+  - URL: https://www.itecweb.net/realisations/ecommerce-mode-maroc
+  - Impact: +320% ventes en 4 mois, +180% trafic organique, 4.8% conversion.
+- SaaS / Ressources Humaines
+  - URL: https://www.itecweb.net/realisations/saas-rh-casablanca
+  - Impact: 200+ entreprises clientes, 99.9% uptime.
+- Immobilier
+  - URL: https://www.itecweb.net/realisations/crm-immobilier-rabat
+  - Impact: +65% conversion prospects-clients.
+
+Contact details:
+- Address: 32, Rue Ibn Abdoune, Quartier Les Orangers, Rabat, Maroc
+- Phone: +212 6 60 45 45 57
+- Email: support@itecweb.net
+- Hours: Lun-Ven : 9h00 – 18h30
+- Contact page: https://www.itecweb.net/contact
+
+Social:
+- Facebook: https://web.facebook.com/itecwebs/
+- Instagram: https://www.instagram.com/itecwebs
+
+Legal:
+- Mentions légales: https://www.itecweb.net/mentions-legales
+- Politique de confidentialité: https://www.itecweb.net/politique-de-confidentialite
+- CGU: https://www.itecweb.net/cgu
+
