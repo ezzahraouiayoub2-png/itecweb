@@ -47,10 +47,10 @@ const trustKpis = [
 ];
 
 const trustLogos = [
-  { name: "PPS", src: "/clients/pps.png", width: 220, height: 92 },
-  { name: "PH", src: "/clients/ph.png", width: 220, height: 92 },
-  { name: "NATV", src: "/clients/natv.webp", width: 220, height: 92 },
-  { name: "ECO SOCC", src: "/clients/ecosocc.png", width: 220, height: 92 },
+  { name: "PPS", src: "/clients/pps.png", width: 96, height: 96 },
+  { name: "PH", src: "/clients/ph.png", width: 100, height: 95 },
+  { name: "NATV", src: "/clients/natv.webp", width: 96, height: 96 },
+  { name: "ECO SOCC", src: "/clients/ecosocc.png", width: 200, height: 54 },
 ];
 
 const valueBlocks = [
@@ -139,7 +139,7 @@ export default function HomePage() {
                 {heroStats.map((item) => (
                   <div key={item.label} className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4">
                     <p className="font-heading text-2xl font-black text-white">{item.value}</p>
-                    <p className="mt-1 text-xs uppercase tracking-[0.2em] text-slate-400">{item.label}</p>
+                    <p className="mt-1 text-xs uppercase tracking-[0.2em] text-slate-300">{item.label}</p>
                   </div>
                 ))}
               </div>
@@ -149,7 +149,7 @@ export default function HomePage() {
               <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-[0_30px_70px_-48px_rgba(7,12,20,0.92)] md:p-8">
                 <div className="mb-5 flex items-center justify-between">
                   <div>
-                    <p className="text-xs uppercase tracking-[0.25em] text-slate-400">Revenue dashboard</p>
+                    <p className="text-xs uppercase tracking-[0.25em] text-slate-300">Revenue dashboard</p>
                     <p className="font-heading text-xl font-bold text-white">Performance snapshot</p>
                   </div>
                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent">
@@ -214,6 +214,8 @@ export default function HomePage() {
                     width={logo.width}
                     height={logo.height}
                     loading="lazy"
+                    sizes="(max-width: 640px) 96px, 140px"
+                    quality={70}
                     className="max-h-10 w-auto object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0"
                   />
                 </div>
@@ -307,7 +309,7 @@ export default function HomePage() {
           <div className="grid gap-6 lg:grid-cols-3">
             {featuredStudies.map((study) => (
               <article key={study.id} className="card flex flex-col gap-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">{study.sector}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">{study.sector}</p>
                 <h3 className="font-heading text-xl font-bold leading-snug text-dark">{study.title}</h3>
                 <p className="text-sm leading-relaxed text-muted">
                   <span className="font-semibold text-dark">Challenge:</span> {study.challenge}
@@ -318,8 +320,9 @@ export default function HomePage() {
                 <Link
                   href={`/realisations/${study.slug}`}
                   className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-primary transition-all hover:gap-3"
+                  aria-label={`Lire l'étude complète : ${study.title}`}
                 >
-                  Lire l'étude complète
+                  Voir le cas {study.sector}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </article>

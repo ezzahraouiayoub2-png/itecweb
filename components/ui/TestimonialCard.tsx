@@ -38,7 +38,7 @@ export default function TestimonialCard({ name, company, role, text, stars }: Te
         </div>
         <div>
           <cite className="not-italic font-bold text-dark text-sm block">{name}</cite>
-          <p className="text-xs text-gray-400 mt-0.5">
+          <p className="text-xs text-slate-500 mt-0.5">
             {role ? `${role} · ` : ""}{company}
           </p>
         </div>

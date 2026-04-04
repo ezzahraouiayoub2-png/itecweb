@@ -52,7 +52,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-dark text-slate-300" aria-label="Pied de page I TEC WEB">
+    <footer className="relative overflow-hidden bg-dark text-slate-200" aria-label="Pied de page I TEC WEB">
       <div
         className="absolute inset-0 opacity-[0.06] bg-[radial-gradient(circle,rgba(255,255,255,0.4)_1px,transparent_1px)] bg-[size:26px_26px]"
         aria-hidden="true"
@@ -64,7 +64,7 @@ export default function Footer() {
             <Link href="/" className="mb-5 inline-flex" aria-label="I TEC WEB – Accueil">
               <BrandLogo variant="light" size="sm" showTagline />
             </Link>
-            <p className="max-w-sm text-sm leading-relaxed text-slate-400">
+            <p className="max-w-sm text-sm leading-relaxed text-slate-300">
               Agence Growth & Digital Systems basée à Rabat. Nous concevons des systèmes
               d&apos;acquisition mesurables: web, SEO, ads, SaaS et CRM.
             </p>
@@ -91,7 +91,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {serviceLinks.map((service) => (
                 <li key={service.href}>
-                  <Link href={service.href} className="text-sm text-slate-400 transition-colors hover:text-white">
+                  <Link href={service.href} className="text-sm text-slate-300 transition-colors hover:text-white">
                     {service.title}
                   </Link>
                 </li>
@@ -104,7 +104,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {resourceLinks.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-sm text-slate-400 transition-colors hover:text-white">
+                  <Link href={item.href} className="text-sm text-slate-300 transition-colors hover:text-white">
                     {item.title}
                   </Link>
                 </li>
@@ -114,7 +114,7 @@ export default function Footer() {
 
           <div>
             <h3 className="mb-4 font-heading text-lg font-bold text-white">Contact</h3>
-            <address className="not-italic space-y-3 text-sm text-slate-400">
+            <address className="not-italic space-y-3 text-sm text-slate-300">
               <div className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 text-primary" aria-hidden="true" />
                 <span>32, Rue Ibn Abdoune, Quartier Les Orangers, Rabat, Maroc</span>
@@ -156,7 +156,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-max flex flex-col items-center justify-between gap-4 py-6 text-sm text-slate-500 md:flex-row">
+        <div className="container-max flex flex-col items-center justify-between gap-4 py-6 text-sm text-slate-300 md:flex-row">
           <p>© {currentYear} I TEC WEB | Tous droits réservés.</p>
           <div className="flex items-center gap-4">
             <Link href="/mentions-legales" className="transition-colors hover:text-white">

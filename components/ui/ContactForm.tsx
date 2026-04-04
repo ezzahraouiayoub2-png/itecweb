@@ -125,7 +125,6 @@ export default function ContactForm() {
         tabIndex={-1}
         autoComplete="off"
         className="hidden"
-        aria-hidden="true"
         {...register("company")}
       />
 

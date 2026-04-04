@@ -71,7 +71,6 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${inter.variable} ${syne.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <SchemaOrg schema={localBusinessSchema} />
         <SchemaOrg schema={webSiteSchema} />
@@ -79,11 +78,11 @@ export default function RootLayout({
       <body className="font-sans bg-white text-dark">
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <Script
           id="ga-init"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
