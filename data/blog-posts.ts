@@ -71,4 +71,21 @@ export const blogPosts: BlogPost[] = [
     image: "/og/blog-saas-og.jpg",
     featured: true,
   },
+  {
+    id: "seo-local-rabat-2026",
+    slug: "seo-local-rabat-2026",
+    title: "SEO local à Rabat en 2026 : méthode complète pour générer plus de leads",
+    h1: "SEO Local à Rabat en 2026 : Le Plan d'Action Complet",
+    excerpt:
+      "Découvrez une méthode SEO local claire pour améliorer votre visibilité à Rabat : Google Business Profile, pages locales, avis clients et stratégie de liens.",
+    content: ``,
+    author: "Ezzahraoui Ayoub",
+    publishedAt: "2026-04-04",
+    modifiedAt: "2026-04-04",
+    category: "SEO Local",
+    tags: ["seo local rabat", "google business profile", "référencement local"],
+    readingTime: 10,
+    image: "/og/blog-og.jpg",
+    featured: false,
+  },
 ];

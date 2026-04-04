@@ -40,6 +40,11 @@ export async function generateMetadata({
       description:
         "Comparatif complet SaaS vs développement sur mesure pour les entreprises marocaines. Tableau comparatif, coûts, délais et recommandations d'experts.",
     },
+    "seo-local-rabat-2026": {
+      title: "SEO local Rabat 2026 : plan d'action | I TEC WEB",
+      description:
+        "Méthode SEO local pour entreprises à Rabat : Google Business Profile, pages locales, avis clients, netlinking et KPI pour générer plus de leads qualifiés.",
+    },
   };
 
   const meta = metaMap[params.slug] ?? {
@@ -479,6 +484,156 @@ function SaasVsSurMesureContent() {
   );
 }
 
+function SeoLocalRabatContent() {
+  return (
+    <div className="prose-content">
+      <p className="lead">
+        En 2026, être visible sur Google à Rabat ne dépend plus uniquement d&apos;un joli site.
+        Les entreprises qui captent le plus de demandes locales sont celles qui combinent
+        Google Business Profile, contenu géolocalisé, avis clients et pages de services bien
+        structurées. Le SEO local est devenu un levier commercial direct.
+      </p>
+      <p>
+        Que vous soyez une PME, un cabinet, une agence immobilière ou une entreprise B2B, le
+        référencement local vous permet d&apos;apparaître devant les bonnes personnes au bon moment.
+        L&apos;objectif n&apos;est pas d&apos;obtenir du trafic “générique”, mais d&apos;attirer des prospects
+        prêts à passer à l&apos;action dans votre zone de chalandise.
+      </p>
+
+      <h2>Pourquoi le SEO local est stratégique à Rabat</h2>
+      <p>
+        Les recherches avec intention locale augmentent chaque année: “agence web Rabat”,
+        “avocat Les Orangers”, “dentiste Agdal”, “CRM sur mesure Maroc”. L&apos;utilisateur veut
+        une réponse rapide, crédible, proche et claire. Si votre présence locale est faible, vous
+        laissez de la place à vos concurrents, même avec une meilleure offre.
+      </p>
+      <p>
+        À Rabat, la concurrence digitale est forte dans les secteurs services, immobilier, santé,
+        formation et technologie. Le SEO local vous donne un avantage durable par rapport à la
+        publicité payante: une fois les fondations en place, vous continuez à capter des leads
+        qualifiés avec un coût d&apos;acquisition plus stable.
+      </p>
+
+      <h2>Étape 1 – Optimiser votre Google Business Profile</h2>
+      <p>
+        Votre fiche Google est souvent le premier point de contact. Elle doit être complète,
+        cohérente et régulièrement mise à jour:
+      </p>
+      <ul>
+        <li>Nom d&apos;entreprise exact et catégorie principale pertinente</li>
+        <li>Adresse, zone desservie, téléphone et horaires cohérents avec le site</li>
+        <li>Description claire orientée bénéfices clients</li>
+        <li>Photos récentes (locaux, équipe, réalisations)</li>
+        <li>Publication de posts réguliers (offres, nouveautés, cas clients)</li>
+      </ul>
+      <p>
+        Évitez les pratiques risquées (bourrage de mots-clés dans le nom, fausses localisations).
+        En SEO local, la cohérence des signaux est plus puissante que les “astuces” court terme.
+      </p>
+
+      <h2>Étape 2 – Créer des pages locales qui répondent à l&apos;intention</h2>
+      <p>
+        Une erreur fréquente est de publier une seule page “Services” pour tout le Maroc. Pour
+        performer localement, chaque intention locale doit avoir sa page dédiée, avec un angle
+        concret. Exemple: “Agence web Agdal Rabat”, “Agence web Hay Riad”, “Agence web Salé”.
+      </p>
+      <p>
+        Une bonne page locale inclut:
+      </p>
+      <ul>
+        <li>Un H1 clair avec service + zone ciblée</li>
+        <li>Un contenu utile, non dupliqué, orienté problèmes/résultats</li>
+        <li>Des preuves: témoignages, chiffres, mini cas clients</li>
+        <li>Des CTA visibles (WhatsApp, formulaire, appel)</li>
+        <li>Des liens internes vers services et réalisations</li>
+      </ul>
+
+      <h2>Étape 3 – Structurer vos avis clients comme un actif SEO</h2>
+      <p>
+        Les avis influencent à la fois le classement local et la conversion. Mais tous les avis ne
+        se valent pas. Encouragez des avis détaillés, contextualisés, avec résultat mesurable.
+      </p>
+      <p>
+        Process recommandé:
+      </p>
+      <ol>
+        <li>Demande d&apos;avis systématique 3 à 10 jours après livraison</li>
+        <li>Message court avec lien direct vers la fiche Google</li>
+        <li>Réponse personnalisée à chaque avis (positif et négatif)</li>
+        <li>Réutilisation des meilleurs avis sur les pages stratégiques du site</li>
+      </ol>
+
+      <h2>Étape 4 – Développer l&apos;autorité locale (liens et mentions)</h2>
+      <p>
+        Le SEO local repose aussi sur les citations externes: annuaires de qualité, médias locaux,
+        partenaires métiers, chambres professionnelles, blogs sectoriels. L&apos;objectif n&apos;est pas la
+        quantité de liens, mais la pertinence locale et thématique.
+      </p>
+      <p>
+        Construisez des liens avec:
+      </p>
+      <ul>
+        <li>Partenaires commerciaux à Rabat, Salé, Témara</li>
+        <li>Écosystèmes entrepreneurs/startups au Maroc</li>
+        <li>Études de cas publiées sur des plateformes crédibles</li>
+      </ul>
+
+      <h2>KPI à suivre chaque mois</h2>
+      <p>
+        Pour piloter correctement votre SEO local, suivez un tableau de bord simple:
+      </p>
+      <ul>
+        <li>Impressions locales sur Google Business Profile</li>
+        <li>Position moyenne sur mots-clés géolocalisés</li>
+        <li>Clics vers site, appels et demandes d&apos;itinéraire</li>
+        <li>Taux de conversion des pages locales</li>
+        <li>Nombre et qualité des avis reçus</li>
+      </ul>
+      <p>
+        Sans suivi KPI, vous ne savez pas si vos efforts SEO améliorent réellement le pipeline
+        commercial.
+      </p>
+
+      <h2>FAQ – SEO local à Rabat</h2>
+      <div className="space-y-5 my-6">
+        {[
+          {
+            q: "Combien de temps pour voir des résultats en SEO local ?",
+            a: "En général, les premiers signaux positifs apparaissent entre 6 et 12 semaines. Des résultats stables sur les requêtes compétitives prennent souvent 3 à 6 mois selon le secteur et la concurrence.",
+          },
+          {
+            q: "Faut-il un blog pour améliorer son SEO local ?",
+            a: "Oui, un blog bien structuré accélère votre autorité thématique. Il permet de cibler des requêtes longues traînes locales et de renforcer le maillage interne vers vos pages services.",
+          },
+          {
+            q: "Le SEO local remplace-t-il Google Ads ?",
+            a: "Non. Les deux leviers sont complémentaires: Google Ads donne des résultats rapides, le SEO local construit une visibilité durable et réduit la dépendance publicitaire à moyen terme.",
+          },
+        ].map(({ q, a }) => (
+          <div key={q} className="bg-gray-50 rounded-xl p-5 border border-gray-200">
+            <h3 className="font-semibold text-dark mb-2 text-base">{q}</h3>
+            <p className="text-gray-600 text-sm leading-relaxed">{a}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2>Conclusion</h2>
+      <p>
+        Le SEO local à Rabat est un chantier stratégique, pas une checklist rapide. Les entreprises
+        qui gagnent sont celles qui alignent technique, contenu, preuve sociale et exécution
+        continue. Si vous structurez correctement ces piliers, vous transformez Google en canal
+        d&apos;acquisition prévisible et rentable.
+      </p>
+      <p>
+        Besoin d&apos;un audit concret ? Consultez notre{" "}
+        <Link href="/agence-seo-rabat">service d&apos;agence SEO à Rabat</Link>{" "}
+        ou demandez une feuille de route personnalisée via notre{" "}
+        <Link href="/contact">page contact</Link>.
+      </p>
+    </div>
+  );
+}
+
 // ─── Content Router ────────────────────────────────────────────────────────────
 
 function ArticleContent({ slug }: { slug: string }) {
@@ -489,6 +644,8 @@ function ArticleContent({ slug }: { slug: string }) {
       return <CoutSiteWebContent />;
     case "saas-vs-logiciel-sur-mesure-maroc":
       return <SaasVsSurMesureContent />;
+    case "seo-local-rabat-2026":
+      return <SeoLocalRabatContent />;
     default:
       return null;
   }
