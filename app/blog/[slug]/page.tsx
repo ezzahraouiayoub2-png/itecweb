@@ -6,6 +6,10 @@ import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { ArrowRight, ArrowLeft, Clock, Calendar, User, Tag } from "lucide-react";
 import Breadcrumb from "@/components/seo/Breadcrumb";
 import SchemaOrg from "@/components/seo/SchemaOrg";
+import {
+  expertLocalArticleMeta,
+  ExpertLocalArticleContent,
+} from "@/components/blog/ExpertLocalArticles";
 import { faqSchema, articleSchema, breadcrumbSchema } from "@/lib/schemas";
 import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog";
 import { urlForImage } from "@/lib/sanity/image";
@@ -59,6 +63,7 @@ export async function generateMetadata({
       description:
         "Guide expert des 180 facteurs SEO pour le Maroc : technique, contenu, autorité, local SEO, GEO et conversion. Plan actionnable pour dominer Google.",
     },
+    ...expertLocalArticleMeta,
   };
 
   const meta = metaMap[params.slug] ?? {
@@ -230,6 +235,35 @@ function SanityArticleContent({
         </>
       )}
     </div>
+  );
+}
+
+function LocalArticleContent({
+  slug,
+  image,
+  title,
+}: {
+  slug: string;
+  image?: string;
+  title: string;
+}) {
+  return (
+    <>
+      {image && (
+        <figure className="my-2 mb-8 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <Image
+            src={image}
+            alt={title}
+            width={1200}
+            height={630}
+            className="h-auto w-full"
+            priority
+            sizes="(max-width: 1024px) 100vw, 880px"
+          />
+        </figure>
+      )}
+      <ArticleContent slug={slug} />
+    </>
   );
 }
 
@@ -1357,7 +1391,7 @@ function ArticleContent({ slug }: { slug: string }) {
     case "seo-maroc-180-facteurs-2026":
       return <SeoMaroc180FacteursContent />;
     default:
-      return null;
+      return <ExpertLocalArticleContent slug={slug} />;
   }
 }
 
@@ -1473,7 +1507,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                   mainImage={post.mainImage}
                 />
               ) : (
-                <ArticleContent slug={post.slug} />
+                <LocalArticleContent slug={post.slug} image={post.image} title={post.title} />
               )}
             </div>
 

@@ -36,6 +36,9 @@ const categoryColors: Record<string, string> = {
   "Tarifs & Budget": "bg-accent-100 text-accent-700",
   "Développement": "bg-emerald-100 text-emerald-700",
   "SEO & Marketing": "bg-orange-100 text-orange-700",
+  "SEO Local": "bg-cyan-100 text-cyan-700",
+  "Stratégie SEO": "bg-violet-100 text-violet-700",
+  "Conversion & CRO": "bg-rose-100 text-rose-700",
 };
 
 export default async function BlogPage() {
