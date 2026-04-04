@@ -43,7 +43,7 @@ const trustKpis = [
   { value: "50+", label: "projets livrés" },
   { value: "4", label: "marchés accompagnés" },
   { value: "98%", label: "satisfaction client" },
-  { value: "5+", label: "ans d'expertise" },
+  { value: "+15", label: "ans d'expertise" },
 ];
 
 const trustLogos = [
