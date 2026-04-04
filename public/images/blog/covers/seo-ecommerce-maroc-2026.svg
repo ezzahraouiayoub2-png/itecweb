@@ -1,0 +1,32 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="80" x2="1460" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#131D33"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="220" y1="660" x2="1210" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EA580C"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1160 210) rotate(90) scale(250)">
+      <stop stop-color="#F59E0B" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" rx="40" fill="url(#bg)"/>
+  <circle cx="1160" cy="210" r="250" fill="url(#glow)"/>
+  <rect x="72" y="72" width="1456" height="756" rx="32" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="124" y="132" fill="#94A3B8" font-size="18" letter-spacing="6" font-weight="700" font-family="Arial, Helvetica, sans-serif">BLOG I TEC WEB</text>
+  <text x="124" y="310" fill="white" font-size="74" font-weight="800" font-family="Arial, Helvetica, sans-serif">SEO e-commerce Maroc</text>
+  <text x="124" y="380" fill="#CBD5E1" font-size="32" font-weight="500" font-family="Arial, Helvetica, sans-serif">Trafic qualifie, catalogue et ventes</text>
+  <rect x="124" y="448" width="260" height="62" rx="18" fill="url(#accent)"/>
+  <text x="172" y="488" fill="white" font-size="24" font-weight="700" font-family="Arial, Helvetica, sans-serif">Article expert</text>
+  <rect x="970" y="180" width="420" height="220" rx="28" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.10)"/>
+  <rect x="970" y="438" width="420" height="220" rx="28" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.10)"/>
+  <path d="M1030 564C1094 502 1150 470 1212 470C1286 470 1336 504 1380 556" stroke="url(#accent)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M1018 322C1080 285 1136 266 1189 266C1260 266 1319 300 1380 350" stroke="rgba(255,255,255,0.22)" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="1118" cy="290" r="14" fill="#F59E0B"/>
+  <circle cx="1250" cy="298" r="14" fill="#EA580C"/>
+  <circle cx="1330" cy="330" r="14" fill="white" fill-opacity="0.72"/>
+  <text x="124" y="620" fill="#94A3B8" font-size="22" letter-spacing="8" font-weight="700" font-family="Arial, Helvetica, sans-serif">SEO · GEO · CRO · WEB</text>
+</svg>

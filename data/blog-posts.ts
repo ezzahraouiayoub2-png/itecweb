@@ -34,7 +34,7 @@ export const blogPosts: BlogPost[] = [
       "choisir agence digitale",
     ],
     readingTime: 8,
-    image: "/og/blog-agence-web-og.jpg",
+    image: "/images/blog/covers/choisir-agence-web-rabat.svg",
     featured: true,
   },
   {
@@ -51,7 +51,7 @@ export const blogPosts: BlogPost[] = [
     category: "Tarifs & Budget",
     tags: ["prix site web Maroc", "coût création site", "tarifs agence web"],
     readingTime: 7,
-    image: "/og/blog-prix-og.jpg",
+    image: "/images/blog/covers/cout-creation-site-web-maroc.svg",
     featured: true,
   },
   {
@@ -68,7 +68,7 @@ export const blogPosts: BlogPost[] = [
     category: "Développement",
     tags: ["SaaS Maroc", "logiciel sur mesure", "développement SaaS"],
     readingTime: 9,
-    image: "/og/blog-saas-og.jpg",
+    image: "/images/blog/covers/saas-vs-logiciel-sur-mesure-maroc.svg",
     featured: true,
   },
   {
@@ -85,7 +85,7 @@ export const blogPosts: BlogPost[] = [
     category: "SEO Local",
     tags: ["seo local rabat", "google business profile", "référencement local"],
     readingTime: 10,
-    image: "/og/blog-og.jpg",
+    image: "/images/blog/covers/seo-local-rabat-2026.svg",
     featured: false,
   },
   {
@@ -102,7 +102,7 @@ export const blogPosts: BlogPost[] = [
     category: "SEO & Marketing",
     tags: ["geo maroc", "seo ia", "chatgpt référencement", "ai search"],
     readingTime: 12,
-    image: "/og/blog-og.jpg",
+    image: "/images/blog/covers/geo-maroc-2026.svg",
     featured: false,
   },
   {
@@ -124,7 +124,7 @@ export const blogPosts: BlogPost[] = [
       "seo local rabat",
     ],
     readingTime: 18,
-    image: "/og/blog-og.jpg",
+    image: "/images/blog/covers/seo-maroc-180-facteurs-2026.svg",
     featured: true,
   },
   {
@@ -141,7 +141,7 @@ export const blogPosts: BlogPost[] = [
     category: "SEO & Marketing",
     tags: ["seo e-commerce maroc", "boutique en ligne seo", "trafic organique e-commerce"],
     readingTime: 11,
-    image: "/og/seo-ecommerce-maroc-2026-og.svg",
+    image: "/images/blog/covers/seo-ecommerce-maroc-2026.svg",
     featured: false,
   },
   {
@@ -158,7 +158,7 @@ export const blogPosts: BlogPost[] = [
     category: "Stratégie SEO",
     tags: ["audit seo maroc", "checklist seo", "analyse seo site web"],
     readingTime: 10,
-    image: "/og/audit-seo-maroc-2026-og.svg",
+    image: "/images/blog/covers/audit-seo-maroc-2026.svg",
     featured: false,
   },
   {
@@ -175,7 +175,7 @@ export const blogPosts: BlogPost[] = [
     category: "SEO Local",
     tags: ["google business profile rabat", "seo local rabat", "google maps rabat"],
     readingTime: 9,
-    image: "/og/google-business-profile-rabat-2026-og.svg",
+    image: "/images/blog/covers/google-business-profile-rabat-2026.svg",
     featured: false,
   },
   {
@@ -192,7 +192,7 @@ export const blogPosts: BlogPost[] = [
     category: "Stratégie SEO",
     tags: ["netlinking maroc", "backlinks maroc", "autorité seo"],
     readingTime: 10,
-    image: "/og/netlinking-maroc-2026-og.svg",
+    image: "/images/blog/covers/netlinking-maroc-2026.svg",
     featured: false,
   },
   {
@@ -209,7 +209,7 @@ export const blogPosts: BlogPost[] = [
     category: "Stratégie SEO",
     tags: ["refonte site web seo", "migration seo maroc", "refonte site maroc"],
     readingTime: 9,
-    image: "/og/refonte-site-web-seo-maroc-og.svg",
+    image: "/images/blog/covers/refonte-site-web-seo-maroc.svg",
     featured: false,
   },
   {
@@ -226,7 +226,7 @@ export const blogPosts: BlogPost[] = [
     category: "Conversion & CRO",
     tags: ["landing page maroc", "cro maroc", "conversion site web"],
     readingTime: 8,
-    image: "/og/landing-page-conversion-maroc-og.svg",
+    image: "/images/blog/covers/landing-page-conversion-maroc.svg",
     featured: false,
   },
   {
@@ -243,7 +243,7 @@ export const blogPosts: BlogPost[] = [
     category: "Stratégie SEO",
     tags: ["cocon sémantique maroc", "maillage interne seo", "structure seo site web"],
     readingTime: 9,
-    image: "/og/cocon-semantique-maroc-2026-og.svg",
+    image: "/images/blog/covers/cocon-semantique-maroc-2026.svg",
     featured: false,
   },
 ];

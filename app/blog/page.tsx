@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Clock, Calendar, User, Tag } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Clock, Calendar, User } from "lucide-react";
 import Breadcrumb from "@/components/seo/Breadcrumb";
 import { getAllBlogPosts } from "@/lib/blog";
 import { generatePageMetadata } from "@/lib/metadata";
@@ -109,9 +110,19 @@ export default async function BlogPage() {
                     href={`/blog/${featured.slug}`}
                     className="group block bg-white/95 rounded-3xl overflow-hidden border border-slate-200/70 shadow-[0_20px_50px_-35px_rgba(15,23,42,0.55)] hover:-translate-y-1 hover:shadow-[0_26px_60px_-40px_rgba(37,99,235,0.5)] transition-all duration-300 md:flex"
                   >
-                    <div className="md:w-2/5 bg-gradient-to-br from-primary-600 to-accent-500 min-h-48 md:min-h-full flex items-center justify-center p-8">
-                      <div className="text-center text-white">
-                        <Tag className="w-12 h-12 mx-auto mb-3 opacity-80" />
+                    <div className="relative min-h-48 overflow-hidden bg-slate-950 md:w-2/5 md:min-h-full">
+                      {featured.image ? (
+                        <Image
+                          src={featured.image}
+                          alt={featured.title}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          priority
+                          sizes="(max-width: 768px) 100vw, 40vw"
+                        />
+                      ) : null}
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent" />
+                      <div className="absolute inset-x-0 bottom-0 p-6 text-white">
                         <p className="text-primary-100 text-sm font-medium uppercase tracking-wider">
                           {featured.category}
                         </p>
@@ -174,10 +185,19 @@ export default async function BlogPage() {
                 key={post.id}
                 className="bg-white/95 rounded-3xl overflow-hidden border border-slate-200/70 shadow-[0_18px_45px_-35px_rgba(15,23,42,0.55)] hover:-translate-y-1 hover:shadow-[0_26px_60px_-40px_rgba(37,99,235,0.5)] transition-all duration-300 flex flex-col group"
               >
-                {/* Card Image Area */}
-                <div className="h-48 bg-gradient-to-br from-primary-700 to-accent-600 flex items-center justify-center relative overflow-hidden">
-                  <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_30%_50%,white,transparent)]" />
-                  <div className="text-center text-white relative z-10 p-6">
+                <div className="relative h-48 overflow-hidden bg-slate-950">
+                  {post.image ? (
+                    <Image
+                      src={post.image}
+                      alt={post.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    />
+                  ) : null}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 z-10 p-5">
                     <p className="text-primary-100 text-xs font-semibold uppercase tracking-widest mb-2">
                       {post.category}
                     </p>
