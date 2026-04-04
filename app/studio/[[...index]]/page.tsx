@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import StudioClient from "./StudioClient";
+import { isSanityConfigured } from "@/lib/sanity/env";
 
 export const metadata: Metadata = {
   title: "Studio CMS | I TEC WEB",
@@ -9,12 +10,8 @@ export const metadata: Metadata = {
   },
 };
 
-const isConfigured =
-  Boolean(process.env.NEXT_PUBLIC_SANITY_PROJECT_ID) &&
-  Boolean(process.env.NEXT_PUBLIC_SANITY_DATASET);
-
 export default function StudioPage() {
-  if (!isConfigured) {
+  if (!isSanityConfigured) {
     return (
       <section className="min-h-[70vh] bg-light py-20">
         <div className="container-max max-w-3xl">
