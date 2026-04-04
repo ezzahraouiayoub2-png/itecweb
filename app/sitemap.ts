@@ -30,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: "https://itecweb.net/mentions-legales", priority: 0.4 },
     { url: "https://itecweb.net/politique-de-confidentialite", priority: 0.4 },
     { url: "https://itecweb.net/cgu", priority: 0.4 },
+    { url: "https://itecweb.net/ai-policy", priority: 0.5 },
   ] satisfies Array<Omit<MetadataRoute.Sitemap[number], "lastModified">>;
 
   const staticPages: MetadataRoute.Sitemap = staticPagesBase.map((page) => ({

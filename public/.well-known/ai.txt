@@ -1,0 +1,5 @@
+Site: https://itecweb.net
+Policy: https://itecweb.net/ai-policy
+Contact: [contact@itecweb.net](mailto:contact@itecweb.net)
+Last-Updated: 2026-04-04
+------------------------
