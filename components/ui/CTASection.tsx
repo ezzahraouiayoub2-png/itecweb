@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { trackAuditClick, trackWhatsAppClick } from "@/components/analytics/gtag";
 import ContactForm from "@/components/ui/ContactForm";
 
 interface CTASectionProps {
@@ -22,15 +23,29 @@ function CTAButton({
   href,
   children,
   primary,
+  trackingLabel,
 }: {
   href: string;
   children: React.ReactNode;
   primary?: boolean;
+  trackingLabel?: string;
 }) {
   const isExternal = href.startsWith("http");
+  const label = typeof children === "string" ? children : trackingLabel || "cta";
   const className = primary
     ? "group inline-flex items-center gap-3 rounded-xl bg-primary px-8 py-4 text-base font-bold text-white shadow-[0_16px_35px_-24px_rgba(31,62,255,0.55)] transition-all duration-200 hover:bg-primary-700"
     : "inline-flex items-center gap-2 rounded-xl border border-white/20 px-7 py-4 font-semibold text-white/90 transition-all duration-200 hover:bg-white/10";
+
+  const handleClick = () => {
+    if (href.includes("wa.me")) {
+      trackWhatsAppClick(`cta_section:${label}`);
+      return;
+    }
+
+    if (href === "/contact" || label.toLowerCase().includes("audit")) {
+      trackAuditClick("cta_section", label);
+    }
+  };
 
   const content = (
     <>
@@ -46,14 +61,14 @@ function CTAButton({
 
   if (isExternal) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className} onClick={handleClick}>
         {content}
       </a>
     );
   }
 
   return (
-    <Link href={href} className={className}>
+    <Link href={href} className={className} onClick={handleClick}>
       {content}
     </Link>
   );
@@ -102,11 +117,13 @@ export default function CTASection({
           <p className="mb-10 max-w-2xl text-lg leading-relaxed text-slate-300">{subtitle}</p>
 
           <div className="flex flex-col items-start gap-4 sm:flex-row">
-            <CTAButton href={effectivePrimaryHref} primary>
+            <CTAButton href={effectivePrimaryHref} primary trackingLabel={primaryCTA}>
               {primaryCTA}
             </CTAButton>
             {secondaryCTA && secondaryCTAHref && (
-              <CTAButton href={secondaryCTAHref}>{secondaryCTA}</CTAButton>
+              <CTAButton href={secondaryCTAHref} trackingLabel={secondaryCTA}>
+                {secondaryCTA}
+              </CTAButton>
             )}
           </div>
 

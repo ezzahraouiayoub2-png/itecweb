@@ -21,6 +21,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { trackAuditClick, trackWhatsAppClick } from "@/components/analytics/gtag";
 import BrandLogo from "@/components/ui/BrandLogo";
 import { services as serviceList } from "@/data/services";
 
@@ -262,6 +263,7 @@ export default function Header() {
                 href={`https://wa.me/212660454557?text=${WHATSAPP_MSG}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("header")}
                 className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all ${
                   solidBg
                     ? "border border-slate-200 bg-white text-slate-800 shadow-sm hover:border-slate-300 hover:bg-slate-50"
@@ -272,7 +274,11 @@ export default function Header() {
                 <MessageCircle className="h-4 w-4 text-whatsapp" aria-hidden="true" />
                 WhatsApp
               </a>
-              <Link href="/contact" className="btn-primary min-h-[44px] rounded-full px-5 py-2.5 text-sm">
+              <Link
+                href="/contact"
+                className="btn-primary min-h-[44px] rounded-full px-5 py-2.5 text-sm"
+                onClick={() => trackAuditClick("header", "Reserver un audit")}
+              >
                 Reserver un audit
               </Link>
             </div>

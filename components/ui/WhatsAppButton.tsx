@@ -1,5 +1,7 @@
 "use client";
 
+import { trackWhatsAppClick } from "@/components/analytics/gtag";
+
 const WHATSAPP_MESSAGE = encodeURIComponent(
   "Bonjour I TEC WEB, je souhaite un devis gratuit pour mon projet digital."
 );
@@ -11,6 +13,7 @@ export default function WhatsAppButton() {
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => trackWhatsAppClick("floating_button")}
       aria-label="Contacter I TEC WEB sur WhatsApp"
       className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-full shadow-[0_18px_45px_-20px_rgba(37,211,102,0.75)] transition-transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-green-300 bg-whatsapp"
     >

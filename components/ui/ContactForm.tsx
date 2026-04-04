@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Send, CheckCircle, AlertCircle } from "lucide-react";
+import { trackFormSubmission } from "@/components/analytics/gtag";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xkopqqae";
 
@@ -87,12 +88,15 @@ export default function ContactForm() {
       });
       if (res.ok) {
         setStatus("success");
+        trackFormSubmission("success", "contact_form");
         reset();
       } else {
         setStatus("error");
+        trackFormSubmission("error", "contact_form");
       }
     } catch {
       setStatus("error");
+      trackFormSubmission("error", "contact_form");
     }
   }
 

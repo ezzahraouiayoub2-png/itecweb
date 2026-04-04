@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import GoogleAnalyticsTracker from "@/components/analytics/GoogleAnalyticsTracker";
 import SchemaOrg from "@/components/seo/SchemaOrg";
 import { localBusinessSchema, webSiteSchema } from "@/lib/schemas";
 
@@ -88,10 +89,11 @@ export default function RootLayout({
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', '${GA_MEASUREMENT_ID}');
+              gtag('config', '${GA_MEASUREMENT_ID}', { send_page_view: false });
             `,
           }}
         />
+        <GoogleAnalyticsTracker measurementId={GA_MEASUREMENT_ID} />
         <a href="#main-content" className="skip-link">
           Aller au contenu principal
         </a>

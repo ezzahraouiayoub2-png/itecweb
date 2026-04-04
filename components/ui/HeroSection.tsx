@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, TrendingUp, BarChart3 } from "lucide-react";
 import { motion } from "framer-motion";
+import { trackAuditClick, trackWhatsAppClick } from "@/components/analytics/gtag";
 
 const WHATSAPP_MESSAGE = encodeURIComponent(
   "Bonjour I TEC WEB, je souhaite un devis gratuit pour mon projet digital."
@@ -80,6 +81,7 @@ export default function HeroSection({
                 href={`https://wa.me/212660454557?text=${WHATSAPP_MESSAGE}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("hero")}
                 className="inline-flex items-center justify-center gap-3 bg-whatsapp hover:bg-green-600 text-white font-semibold px-7 py-4 rounded-xl transition-all duration-200 min-h-[56px] shadow-lg shadow-green-500/20"
                 aria-label={primaryCTA}
               >
@@ -88,6 +90,11 @@ export default function HeroSection({
               </a>
               <Link
                 href={secondaryCTAHref}
+                onClick={() => {
+                  if (secondaryCTAHref === "/contact" || secondaryCTA.toLowerCase().includes("audit")) {
+                    trackAuditClick("hero", secondaryCTA);
+                  }
+                }}
                 className="inline-flex items-center justify-center gap-2 border border-white/20 text-white/90 hover:bg-white/10 font-semibold px-7 py-4 rounded-xl transition-all duration-200 min-h-[56px]"
               >
                 {secondaryCTA}
