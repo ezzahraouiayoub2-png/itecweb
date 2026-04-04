@@ -6,6 +6,10 @@ import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { ArrowRight, ArrowLeft, Clock, Calendar, User, Tag } from "lucide-react";
 import Breadcrumb from "@/components/seo/Breadcrumb";
 import SchemaOrg from "@/components/seo/SchemaOrg";
+import {
+  expertLocalArticleMeta,
+  ExpertLocalArticleContent,
+} from "@/components/blog/ExpertLocalArticles";
 import { faqSchema, articleSchema, breadcrumbSchema } from "@/lib/schemas";
 import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog";
 import { urlForImage } from "@/lib/sanity/image";
@@ -59,6 +63,7 @@ export async function generateMetadata({
       description:
         "Guide expert des 180 facteurs SEO pour le Maroc : technique, contenu, autorité, local SEO, GEO et conversion. Plan actionnable pour dominer Google.",
     },
+    ...expertLocalArticleMeta,
   };
 
   const meta = metaMap[params.slug] ?? {
@@ -186,10 +191,19 @@ function SanityArticleContent({
   body,
   faq,
   mainImage,
+  cta,
 }: {
   body: unknown[];
   faq?: { question: string; answer: string }[];
   mainImage?: { alt?: string };
+  cta?: {
+    title?: string;
+    text?: string;
+    primaryLabel?: string;
+    primaryHref?: string;
+    secondaryLabel?: string;
+    secondaryHref?: string;
+  };
 }) {
   const coverImage = urlForImage(mainImage)
     ?.width(1400)
@@ -229,7 +243,70 @@ function SanityArticleContent({
           </div>
         </>
       )}
+      {(cta?.title || cta?.text) && (
+        <section className="mt-10 rounded-[28px] border border-slate-200 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 px-6 py-8 text-white shadow-[0_24px_80px_-48px_rgba(15,23,42,0.55)] md:px-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-cyan-300">
+            Prochaine etape
+          </p>
+          {cta?.title && (
+            <h2 className="mt-3 font-heading text-2xl font-black text-white">{cta.title}</h2>
+          )}
+          {cta?.text && (
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-300">
+              {cta.text}
+            </p>
+          )}
+          <div className="mt-6 flex flex-wrap gap-3">
+            {cta?.primaryLabel && cta?.primaryHref && (
+              <Link
+                href={cta.primaryHref}
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-primary transition-colors hover:bg-slate-100"
+              >
+                {cta.primaryLabel}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            )}
+            {cta?.secondaryLabel && cta?.secondaryHref && (
+              <Link
+                href={cta.secondaryHref}
+                className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                {cta.secondaryLabel}
+              </Link>
+            )}
+          </div>
+        </section>
+      )}
     </div>
+  );
+}
+
+function LocalArticleContent({
+  slug,
+  image,
+  title,
+}: {
+  slug: string;
+  image?: string;
+  title: string;
+}) {
+  return (
+    <>
+      {image && (
+        <figure className="my-2 mb-8 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <Image
+            src={image}
+            alt={title}
+            width={1200}
+            height={630}
+            className="h-auto w-full"
+            priority
+            sizes="(max-width: 1024px) 100vw, 880px"
+          />
+        </figure>
+      )}
+      <ArticleContent slug={slug} />
+    </>
   );
 }
 
@@ -1357,7 +1434,7 @@ function ArticleContent({ slug }: { slug: string }) {
     case "seo-maroc-180-facteurs-2026":
       return <SeoMaroc180FacteursContent />;
     default:
-      return null;
+      return <ExpertLocalArticleContent slug={slug} />;
   }
 }
 
@@ -1471,9 +1548,10 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                   body={post.body}
                   faq={faqItems}
                   mainImage={post.mainImage}
+                  cta={post.cta}
                 />
               ) : (
-                <ArticleContent slug={post.slug} />
+                <LocalArticleContent slug={post.slug} image={post.image} title={post.title} />
               )}
             </div>
 

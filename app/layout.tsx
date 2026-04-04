@@ -2,9 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Inter, Syne } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import AppShell from "@/components/layout/AppShell";
 import SchemaOrg from "@/components/seo/SchemaOrg";
 import { localBusinessSchema, webSiteSchema } from "@/lib/schemas";
 
@@ -92,15 +90,7 @@ export default function RootLayout({
             `,
           }}
         />
-        <a href="#main-content" className="skip-link">
-          Aller au contenu principal
-        </a>
-        <Header />
-        <main id="main-content" tabIndex={-1}>
-          {children}
-        </main>
-        <Footer />
-        <WhatsAppButton />
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

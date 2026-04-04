@@ -25,6 +25,14 @@ export interface ManagedBlogPost {
   body?: unknown[];
   mainImage?: SanityImage;
   faq?: SanityFaqItem[];
+  cta?: {
+    title?: string;
+    text?: string;
+    primaryLabel?: string;
+    primaryHref?: string;
+    secondaryLabel?: string;
+    secondaryHref?: string;
+  };
   seo?: {
     metaTitle?: string;
     metaDescription?: string;
@@ -53,6 +61,7 @@ function mapSanityPost(post: SanityPost): ManagedBlogPost {
     body: post.body,
     mainImage: post.mainImage,
     faq: post.faq,
+    cta: post.cta,
     seo: post.seo,
   };
 }

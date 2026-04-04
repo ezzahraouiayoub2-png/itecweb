@@ -1,0 +1,27 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#0F172A"/>
+  <defs>
+    <linearGradient id="g1" x1="108" y1="96" x2="1090" y2="540" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D4ED8"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(930 140) rotate(128) scale(240 260)">
+      <stop stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="52" y="52" width="1096" height="526" rx="34" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.09)"/>
+  <circle cx="930" cy="140" r="260" fill="url(#glow)"/>
+  <path d="M120 490C232 356 330 301 462 271C594 241 746 248 1002 136" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+  <path d="M120 522C261 424 368 368 520 344C673 320 786 308 1038 226" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-linecap="round"/>
+  <rect x="108" y="106" width="128" height="32" rx="16" fill="rgba(255,255,255,0.08)"/>
+  <text x="132" y="127" fill="#E2E8F0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="2.5">I TEC WEB</text>
+  <text x="108" y="258" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="70" font-weight="800">AUDIT SEO</text>
+  <text x="108" y="336" fill="#D8E4FF" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="700">MAROC 2026</text>
+  <text x="108" y="404" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="26">Growth, SEO, authority and conversion strategy for Morocco.</text>
+  <rect x="108" y="458" width="320" height="10" rx="5" fill="url(#g1)"/>
+  <rect x="820" y="344" width="218" height="126" rx="24" fill="rgba(15,23,42,0.72)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="856" y="390" fill="#93C5FD" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">SEO STACK</text>
+  <text x="856" y="425" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="800">Visibility + ROI</text>
+  <text x="856" y="456" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="16">Intent, structure, proof, CTA</text>
+</svg>

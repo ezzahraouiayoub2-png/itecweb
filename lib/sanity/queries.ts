@@ -14,6 +14,7 @@ export const SANITY_POST_CARD_FIELDS = groq`
   publishedAt,
   updatedAt,
   mainImage,
+  cta,
   seo
 `;
 
@@ -27,7 +28,8 @@ export const SANITY_POST_BY_SLUG_QUERY = groq`
   *[_type == "post" && slug.current == $slug][0] {
     ${SANITY_POST_CARD_FIELDS},
     body,
-    faq
+    faq,
+    cta
   }
 `;
 

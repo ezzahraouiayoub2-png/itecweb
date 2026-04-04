@@ -28,6 +28,14 @@ export interface SanityPost {
   mainImage?: SanityImage;
   body?: unknown[];
   faq?: SanityFaqItem[];
+  cta?: {
+    title?: string;
+    text?: string;
+    primaryLabel?: string;
+    primaryHref?: string;
+    secondaryLabel?: string;
+    secondaryHref?: string;
+  };
   seo?: {
     metaTitle?: string;
     metaDescription?: string;
