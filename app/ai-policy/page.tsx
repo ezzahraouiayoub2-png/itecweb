@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import SchemaOrg from "@/components/seo/SchemaOrg";
 import Breadcrumb from "@/components/seo/Breadcrumb";
 import { generatePageMetadata } from "@/lib/metadata";
+import { webPageSchema } from "@/lib/schemas";
 
 export async function generateMetadata(): Promise<Metadata> {
   return generatePageMetadata({
@@ -23,6 +25,15 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function AIPolicyPage() {
   return (
     <div className="min-h-screen bg-light">
+      <SchemaOrg
+        schema={webPageSchema({
+          url: "https://itecweb.net/ai-policy",
+          name: "AI Policy - I TEC WEB",
+          description:
+            "Policy page defining how I TEC WEB content may be indexed, summarized, cited, and restricted for AI systems and search engines.",
+          inLanguage: "en",
+        })}
+      />
       <section className="bg-white py-14 md:py-20">
         <div className="container-max max-w-4xl">
           <Breadcrumb items={[{ name: "AI Policy", url: "https://itecweb.net/ai-policy" }]} />
@@ -105,4 +116,3 @@ export default function AIPolicyPage() {
     </div>
   );
 }
-

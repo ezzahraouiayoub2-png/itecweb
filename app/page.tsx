@@ -11,10 +11,12 @@ import {
 import ServiceCard from "@/components/ui/ServiceCard";
 import TestimonialCard from "@/components/ui/TestimonialCard";
 import CTASection from "@/components/ui/CTASection";
+import SchemaOrg from "@/components/seo/SchemaOrg";
 import { services } from "@/data/services";
 import { testimonials } from "@/data/testimonials";
 import { caseStudies } from "@/data/case-studies";
 import { generatePageMetadata } from "@/lib/metadata";
+import { webPageSchema } from "@/lib/schemas";
 
 export async function generateMetadata(): Promise<Metadata> {
   return generatePageMetadata({
@@ -100,6 +102,14 @@ export default function HomePage() {
 
   return (
     <>
+      <SchemaOrg
+        schema={webPageSchema({
+          url: "https://itecweb.net",
+          name: "I TEC WEB - Agence Growth & Web à Rabat",
+          description:
+            "Agence growth et digital systems à Rabat : SEO, Google Ads, CRO, sites web premium, SaaS et CRM sur mesure.",
+        })}
+      />
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] to-[#1E1B4B] pb-24 pt-24 md:pb-32 md:pt-32">
         <div
           className="absolute -top-40 left-1/2 h-[620px] w-[620px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.28)_0%,transparent_70%)]"
@@ -263,14 +273,14 @@ export default function HomePage() {
                 Services
               </span>
               <h2 id="services-heading" className="mb-4 font-heading text-4xl font-black leading-tight text-dark md:text-5xl">
-                Les leviers essentiels pour scaler votre croissance.
+                Le systeme de services qui aligne visibilite, acquisition et conversion.
               </h2>
               <p className="text-lg leading-relaxed text-muted">
-                Nous activons les bons canaux au bon moment pour transformer votre marketing digital en moteur de revenus.
+                10 offres principales, structurees pour rendre votre proposition plus claire, plus credible et plus rentable a activer.
               </p>
             </div>
             <Link href="/services" className="btn-secondary w-fit">
-              Explorer le hub services
+              Voir les 10 services
             </Link>
           </div>
 

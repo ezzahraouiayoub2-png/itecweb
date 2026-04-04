@@ -833,6 +833,842 @@ export const servicePages: ServicePageData[] = [
     ogImage: "/og/design-graphique-rabat-og.jpg",
     ogAlt: "Design graphique à Rabat – I TEC WEB"
   }
+  ,
+  {
+    slug: "audit-seo-maroc",
+    h1: "Audit SEO au Maroc - Diagnostic, priorites et roadmap 90 jours",
+    serviceLabel: "audit SEO",
+    serviceLabelCapitalized: "Audit SEO",
+    projectLabel: "d'audit SEO",
+    heroEyebrow: "Audit SEO & roadmap",
+    heroSubtitle:
+      "Nous identifions les freins qui bloquent votre croissance organique puis nous priorisons les actions qui ont un vrai impact business.",
+    kpis: [
+      { value: "7 j", label: "delai moyen d'audit" },
+      { value: "90 j", label: "roadmap priorisee" },
+      { value: "ROI", label: "vision orientee revenu" },
+    ],
+    intro: [
+      "Un audit SEO utile ne doit pas vous noyer sous une checklist de 120 pages. Il doit clarifier ou vous perdez de la visibilite, quelles pages doivent etre corrigees en premier et quels quick wins peuvent accelerer vos leads. Au Maroc, beaucoup d'entreprises investissent dans du contenu ou du netlinking alors que les blocages les plus critiques se trouvent souvent dans l'architecture, les pages business, le maillage et le tracking.",
+      "Chez I TEC WEB, nous realisons des audits SEO relies a vos objectifs commerciaux. Nous analysons la technique, le contenu, l'intention de recherche, la concurrence, le CTR, les conversions et la qualite de vos pages money. L'objectif n'est pas de lister des erreurs, mais de transformer vos constats SEO en plan d'action executable par priorite.",
+      "Vous repartez avec une vision claire : ce qu'il faut corriger immediatement, ce qu'il faut planifier sur 90 jours et ce qu'il faut ignorer pour ne pas disperser vos budgets. C'est la bonne base si vous voulez prendre de meilleures decisions avant une refonte, une campagne de contenu ou une mission de netlinking."
+    ],
+    includes: [
+      "Audit technique : indexation, crawl, performances et Core Web Vitals",
+      "Analyse des pages qui generent ou devraient generer les leads",
+      "Lecture des intentions de recherche et ecarts concurrentiels",
+      "Diagnostic du maillage interne et des clusters de contenu",
+      "Audit CTR, titles, metas et qualite des snippets",
+      "Revue du tracking, des formulaires et des points de friction",
+      "Priorisation quick wins, chantiers structurants et chantiers a differer",
+      "Roadmap 90 jours avec niveau d'impact et effort estime",
+    ],
+    steps: [
+      {
+        title: "Cadrage business",
+        description:
+          "Nous alignons l'audit sur vos objectifs : leads, prises de rendez-vous, ecommerce, demandes locales ou croissance de marque."
+      },
+      {
+        title: "Collecte et exploration",
+        description:
+          "Nous explorons votre site, vos templates, vos donnees Search Console, vos pages strategiques et votre environnement concurrentiel."
+      },
+      {
+        title: "Lecture des blocages",
+        description:
+          "Nous isolons ce qui freine vraiment la visibilite : technique, architecture, contenus, maillage ou conversion."
+      },
+      {
+        title: "Priorisation 90 jours",
+        description:
+          "Chaque recommandation est classee selon l'impact estime, la complexite de mise en oeuvre et la valeur business."
+      },
+      {
+        title: "Restitution actionnable",
+        description:
+          "Vous recevez une feuille de route claire, exploitable par votre equipe ou notre studio d'execution."
+      }
+    ],
+    differentiators: [
+      {
+        title: "Audit relie a vos revenus",
+        description:
+          "Nous evaluons d'abord les pages et requetes qui influencent votre pipeline commercial, pas les vanity metrics."
+      },
+      {
+        title: "Plan lisible, pas jargon technique",
+        description:
+          "Chaque recommandation est formulee pour etre comprise, arbitree et executee rapidement par une equipe dirigeante ou marketing."
+      },
+      {
+        title: "Vision SEO + CRO",
+        description:
+          "Nous regardons aussi comment vos pages transforment le trafic en opportunites, car ranker sans convertir reste insuffisant."
+      }
+    ],
+    caseStudies: [
+      {
+        title: "Cabinet B2B Rabat",
+        sector: "Services B2B",
+        challenge:
+          "Le site attirait peu de leads malgre plusieurs articles publies. Les pages service n'avaient pas de priorite claire.",
+        result:
+          "Roadmap executee en 60 jours, +74 % de clics organiques et 2,1x plus de formulaires qualifies."
+      },
+      {
+        title: "E-commerce niche Maroc",
+        sector: "E-commerce",
+        challenge:
+          "Le budget SEO etait disperse entre articles, campagnes et optimisations mineures sans vision commune.",
+        result:
+          "Audit recentre sur les pages categories et fiches prioritaires, +29 % de revenu organique en 3 mois."
+      }
+    ],
+    faqs: [
+      {
+        question: "A qui s'adresse un audit SEO ?",
+        answer:
+          "Aux entreprises qui veulent comprendre pourquoi elles ne rankent pas assez, pourquoi le trafic convertit mal, ou quelles actions prioriser avant d'investir davantage."
+      },
+      {
+        question: "Combien de temps prend un audit SEO complet ?",
+        answer:
+          "En moyenne 5 a 7 jours ouvres selon le nombre de pages, la complexite du site et l'acces aux donnees analytics et Search Console."
+      },
+      {
+        question: "L'audit inclut-il la concurrence ?",
+        answer:
+          "Oui. Nous comparons votre structure, vos contenus, vos pages fortes et votre couverture thematique face aux concurrents les mieux places."
+      },
+      {
+        question: "Recevons-nous une roadmap exploitable ?",
+        answer:
+          "Oui. Le livrable inclut une priorisation claire avec quick wins, chantiers structurants et ordre d'execution recommande."
+      },
+      {
+        question: "Pouvez-vous executer ensuite les recommandations ?",
+        answer:
+          "Oui. Nous pouvons prendre en charge l'execution SEO, contenu, CRO, developpement ou coordination avec votre equipe interne."
+      }
+    ],
+    relatedServices: [
+      { label: "SEO Technique au Maroc", href: "/seo-technique-maroc" },
+      { label: "Netlinking au Maroc", href: "/netlinking-maroc" }
+    ],
+    relatedBlog: {
+      label: "Audit SEO Maroc 2026 : comment identifier les vraies priorites",
+      href: "/blog/audit-seo-maroc-2026"
+    },
+    metaTitle: "Audit SEO Maroc - Diagnostic & Roadmap 90 jours",
+    metaDescription:
+      "Audit SEO au Maroc par I TEC WEB : diagnostic technique, editorial et conversion avec roadmap 90 jours priorisee selon votre impact business.",
+    keywords: [
+      "audit SEO maroc",
+      "audit referencement maroc",
+      "audit seo rabat",
+      "roadmap seo 90 jours",
+      "diagnostic seo maroc",
+    ],
+    ogImage: "/og/home-og.jpg",
+    ogAlt: "Audit SEO au Maroc par I TEC WEB"
+  },
+  {
+    slug: "seo-local-rabat",
+    h1: "SEO Local a Rabat - Google Maps, avis et demandes qualifiees",
+    serviceLabel: "SEO local",
+    serviceLabelCapitalized: "SEO local",
+    projectLabel: "de SEO local",
+    heroEyebrow: "Referencement local",
+    heroSubtitle:
+      "Nous renforcons votre visibilite locale sur Google Search et Maps pour capter les recherches proches de l'acte d'achat.",
+    kpis: [
+      { value: "Top 3", label: "objectif pack local" },
+      { value: "+ appels", label: "leads geolocalises" },
+      { value: "Maps", label: "surface strategique" },
+    ],
+    intro: [
+      "Quand un prospect tape un service avec une ville, il ne compare pas cinquante options : il clique sur les entreprises les plus visibles, les mieux notees et les plus rassurantes. C'est exactement la logique du SEO local. Pour une entreprise basee a Rabat, Salé, Temara ou Casablanca, la visibilite locale influence directement les appels, les messages WhatsApp et les demandes de devis.",
+      "Le SEO local ne se limite pas a ouvrir une fiche Google Business Profile. Il faut aussi travailler les pages locales, les avis, les contenus geolocalises, les citations coherentes et les signaux de confiance qui aident Google a comprendre votre zone de service. Nous construisons cet ecosysteme de maniere rigoureuse pour que votre entreprise ressorte aux bons endroits, sur les bonnes requetes.",
+      "Notre approche vise les requetes transactionnelles les plus rentables. Nous optimisons votre presence locale pour capter plus de leads, mieux qualifier l'intention et renforcer votre credibilite au moment exact ou le client cherche une solution dans votre zone geographique."
+    ],
+    includes: [
+      "Audit et optimisation complete de votre Google Business Profile",
+      "Strategie de categories, services, photos et posts locaux",
+      "Pages locales optimisees pour Rabat et zones prioritaires",
+      "Mise en place des signaux de confiance et schema LocalBusiness",
+      "Strategie d'acquisition et de gestion des avis clients",
+      "Citations locales coherentes sur annuaires et references utiles",
+      "Maillage interne entre pages services, villes et contact",
+      "Reporting des appels, clics, demandes d'itineraire et leads",
+    ],
+    steps: [
+      {
+        title: "Audit de visibilite locale",
+        description:
+          "Nous analysons votre fiche, vos pages locales, vos avis et votre positionnement sur les requetes prioritaires de votre zone."
+      },
+      {
+        title: "Optimisation GBP",
+        description:
+          "Categories, services, FAQ, posts, photos, zones desservies et coherence NAP sont travailles en profondeur."
+      },
+      {
+        title: "Renforcement on-site",
+        description:
+          "Nous structurons les pages locales, les preuves, le maillage et la conversion pour soutenir la fiche Google."
+      },
+      {
+        title: "Avis et citations",
+        description:
+          "Nous mettons en place un systeme pour collecter plus d'avis et maintenir des citations locales propres."
+      },
+      {
+        title: "Pilotage local",
+        description:
+          "Nous suivons appels, clics, messages et mots-cles locaux pour ajuster l'execution."
+      }
+    ],
+    differentiators: [
+      {
+        title: "Vision Maps + site",
+        description:
+          "Nous ne traitons pas la fiche Google de facon isolee : votre site et votre presence locale travaillent ensemble."
+      },
+      {
+        title: "Approche orientee leads",
+        description:
+          "Nous visons les requetes qui declenchent appels, rendez-vous et demandes locales, pas seulement la visibilite pour la visibilite."
+      },
+      {
+        title: "Execution adaptee au Maroc",
+        description:
+          "Nous integrons les habitudes de recherche locales, les zones desservies et les preuves attendues par les clients marocains."
+      }
+    ],
+    caseStudies: [
+      {
+        title: "Clinique a Rabat",
+        sector: "Sante",
+        challenge:
+          "La fiche Google etait peu optimisee, les avis anciens et les pages locales inexistantes.",
+        result:
+          "+63 % d'appels depuis Google en 90 jours et forte progression sur les recherches locales prioritaires."
+      },
+      {
+        title: "Societe de services B2B",
+        sector: "B2B",
+        challenge:
+          "Visibilite faible sur les recherches a Rabat alors que l'entreprise etait bien implantee hors ligne.",
+        result:
+          "Top 3 local pack sur plusieurs requetes business et hausse nette des demandes entrantes."
+      }
+    ],
+    faqs: [
+      {
+        question: "Le SEO local fonctionne-t-il pour une entreprise de services ?",
+        answer:
+          "Oui, surtout si vos prospects cherchent un prestataire dans une ville ou une zone precise. C'est l'un des leviers les plus rentables pour les services locaux."
+      },
+      {
+        question: "Faut-il une fiche Google Business Profile ?",
+        answer:
+          "Oui. C'est la base de la presence locale sur Google Maps et un signal de confiance majeur pour le referencement local."
+      },
+      {
+        question: "Peut-on cibler plusieurs zones autour de Rabat ?",
+        answer:
+          "Oui, a condition de le faire proprement avec des pages utiles, une logique de service area et sans duplication abusive."
+      },
+      {
+        question: "Les avis ont-ils un impact reel ?",
+        answer:
+          "Oui. Ils renforcent le taux de clic, la confiance et la qualite percue de votre presence locale."
+      },
+      {
+        question: "En combien de temps voit-on des effets ?",
+        answer:
+          "Des signaux peuvent apparaitre en quelques semaines, mais une presence locale solide se construit sur 2 a 4 mois selon la concurrence."
+      }
+    ],
+    relatedServices: [
+      { label: "Audit SEO au Maroc", href: "/audit-seo-maroc" },
+      { label: "Agence Google Ads au Maroc", href: "/agence-google-ads-maroc" }
+    ],
+    relatedBlog: {
+      label: "Google Business Profile Rabat 2026",
+      href: "/blog/google-business-profile-rabat-2026"
+    },
+    metaTitle: "SEO Local Rabat - Google Maps & Leads Locaux",
+    metaDescription:
+      "SEO local a Rabat par I TEC WEB : Google Business Profile, pages locales, avis et strategie Maps pour augmenter vos appels et demandes qualifiees.",
+    keywords: [
+      "seo local rabat",
+      "referencement local rabat",
+      "google maps rabat",
+      "google business profile maroc",
+      "seo local maroc",
+    ],
+    ogImage: "/og/home-og.jpg",
+    ogAlt: "SEO local a Rabat par I TEC WEB"
+  },
+  {
+    slug: "seo-technique-maroc",
+    h1: "SEO Technique au Maroc - Performance, indexation et architecture saine",
+    serviceLabel: "SEO technique",
+    serviceLabelCapitalized: "SEO technique",
+    projectLabel: "de SEO technique",
+    heroEyebrow: "SEO technique & performance",
+    heroSubtitle:
+      "Nous corrigeons les blocages invisibles qui limitent vos positions : vitesse, rendu, crawl, indexation, structure et donnees techniques.",
+    kpis: [
+      { value: "CWV", label: "focus performance" },
+      { value: "0 blocage", label: "objectif indexation" },
+      { value: "mobile", label: "priorite execution" },
+    ],
+    intro: [
+      "Un site peut sembler beau et pourtant sous-performer severement sur Google. La cause est souvent technique : rendu lent, fichiers trop lourds, architecture confuse, duplication, erreurs d'indexation, mauvais canonicals ou structure HTML insuffisante. Ces problemes restent invisibles pour un dirigeant, mais ils peuvent freiner fortement votre visibilite organique.",
+      "Chez I TEC WEB, nous traitons le SEO technique comme une infrastructure de croissance. Nous analysons les Core Web Vitals, la sante du crawl, la structure des templates, le maillage technique, les donnees structurees et la compatibilite mobile. Nous cherchons ce qui empeche votre site de donner a Google un signal clair de qualite et de pertinence.",
+      "Le resultat n'est pas seulement un site plus rapide. C'est un site plus facile a explorer, mieux compris par les moteurs, plus stable sur mobile et plus efficace pour soutenir vos pages business. Ce travail est particulierement critique avant une phase de contenu, de netlinking ou de scale payant."
+    ],
+    includes: [
+      "Audit performances, LCP, CLS, INP et rendu des templates",
+      "Analyse crawl, indexation, robots, sitemaps et canonicals",
+      "Correction des erreurs structurelles et doublons techniques",
+      "Optimisation images, scripts tiers, cache et chargement critique",
+      "Revue mobile-first et stabilite visuelle des pages clees",
+      "Implementation ou correction des donnees structurees",
+      "Verification du maillage technique et de la profondeur de clic",
+      "Plan de correctifs priorises avec validation post-deploiement",
+    ],
+    steps: [
+      {
+        title: "Audit technique",
+        description:
+          "Nous analysons la performance reelle, le comportement du crawl et la qualite structurelle des pages les plus importantes."
+      },
+      {
+        title: "Cartographie des blocages",
+        description:
+          "Chaque probleme est relie a son impact potentiel : indexation, positionnement, UX mobile ou vitesse de chargement."
+      },
+      {
+        title: "Execution des correctifs",
+        description:
+          "Nous corrigions ou pilotons les correctifs prioritaires sur le code, les templates et la configuration SEO."
+      },
+      {
+        title: "Validation terrain",
+        description:
+          "Nous re-testons apres correction pour verifier l'amelioration des signaux techniques et l'absence d'effets secondaires."
+      },
+      {
+        title: "Transmission et monitoring",
+        description:
+          "Vous obtenez une base technique plus saine et un suivi des points sensibles a maintenir dans le temps."
+      }
+    ],
+    differentiators: [
+      {
+        title: "Technique reliee a la croissance",
+        description:
+          "Nous ne corrigeons pas des scores abstraits : nous traitons ce qui renforce les pages strategiques et la conversion mobile."
+      },
+      {
+        title: "Execution senior sur Next.js et stacks modernes",
+        description:
+          "Notre equipe sait intervenir sur des bases techniques reelles, pas seulement produire des recommandations theoriques."
+      },
+      {
+        title: "Vision SEO + UX",
+        description:
+          "La performance n'est pas seulement une question de ranking, elle conditionne aussi la confiance, la lisibilite et le taux de conversion."
+      }
+    ],
+    caseStudies: [
+      {
+        title: "Refonte corporate B2B",
+        sector: "Services B2B",
+        challenge:
+          "Site lent, lourd et avec multiples doublons indexables apres migration.",
+        result:
+          "Core Web Vitals redresses, indexation nettoyee et progression organique sur les pages services en moins de 10 semaines."
+      },
+      {
+        title: "Media de niche",
+        sector: "Contenu & publication",
+        challenge:
+          "Problemes de rendu mobile et de profondeur de navigation qui limitaient la decouverte du contenu.",
+        result:
+          "Temps de chargement reduit de plus de 40 % et meilleure exploration des clusters clefs."
+      }
+    ],
+    faqs: [
+      {
+        question: "Le SEO technique est-il utile sur un petit site ?",
+        answer:
+          "Oui. Meme sur un site compact, des problemes de vitesse, d'indexation ou de structure peuvent bloquer votre progression."
+      },
+      {
+        question: "Travaillez-vous sur Next.js, WordPress ou autres CMS ?",
+        answer:
+          "Oui. Nous adaptons l'analyse et les correctifs a votre stack, avec une preference forte pour les architectures modernes et performantes."
+      },
+      {
+        question: "Le SEO technique suffit-il a lui seul ?",
+        answer:
+          "Non. Il debloque le potentiel, mais doit ensuite etre relie a une strategie de pages, de contenus et de conversion."
+      },
+      {
+        question: "Quand faut-il faire ce chantier ?",
+        answer:
+          "Avant une acceleration SEO, avant une refonte ou quand vous constatez que votre site plafonne malgre des efforts editoriaux."
+      },
+      {
+        question: "Mesure-t-on l'impact apres correction ?",
+        answer:
+          "Oui. Nous validons les gains techniques puis suivons leur effet sur le crawl, l'UX et les pages prioritaires."
+      }
+    ],
+    relatedServices: [
+      { label: "Audit SEO au Maroc", href: "/audit-seo-maroc" },
+      { label: "Creation de site web a Rabat", href: "/creation-site-web-rabat" }
+    ],
+    relatedBlog: {
+      label: "Refonte de site web et SEO au Maroc",
+      href: "/blog/refonte-site-web-seo-maroc"
+    },
+    metaTitle: "SEO Technique Maroc - Performance & Indexation",
+    metaDescription:
+      "SEO technique au Maroc par I TEC WEB : vitesse, indexation, architecture, mobile et schema pour corriger les freins qui bloquent vos positions.",
+    keywords: [
+      "seo technique maroc",
+      "performance site web maroc",
+      "core web vitals maroc",
+      "indexation google maroc",
+      "agence seo technique maroc",
+    ],
+    ogImage: "/og/home-og.jpg",
+    ogAlt: "SEO technique au Maroc par I TEC WEB"
+  },
+  {
+    slug: "netlinking-maroc",
+    h1: "Netlinking au Maroc - Autorite SEO et liens qui renforcent vos pages business",
+    serviceLabel: "netlinking",
+    serviceLabelCapitalized: "Netlinking",
+    projectLabel: "de netlinking",
+    heroEyebrow: "Netlinking & autorite",
+    heroSubtitle:
+      "Nous construisons une autorite utile, reliee a vos pages les plus rentables et a votre reputation de marque.",
+    kpis: [
+      { value: "+ autorite", label: "signal thematique" },
+      { value: "pages money", label: "focus business" },
+      { value: "qualite", label: "priorite absolue" },
+    ],
+    intro: [
+      "Le netlinking reste un levier puissant, mais mal pilote il devient vite du budget gaspille. Des dizaines de liens sans pertinence, des ancres forcees ou des pages cibles mal choisies n'ameliorent ni votre autorite reelle ni vos conversions. Ce qui compte, c'est la coherence entre les liens obtenus, la thematique du site, la page cible et l'objectif business poursuivi.",
+      "Chez I TEC WEB, nous utilisons le netlinking comme un accelerateur d'autorite pour les pages qui meritent d'etre poussees : pages services, pages categories, cas clients et contenus piliers. Nous regardons aussi votre profil de liens actuel, vos ancres, vos mentions non liees et les opportunites d'assets linkables ou de digital PR.",
+      "Notre approche vise la durabilite. Nous privilegions les liens credibles, thematiques et geographiquement utiles quand c'est pertinent, afin de soutenir vos positions sans construire un profil artificiel. Vous gagnez une autorite plus saine et des pages business mieux armees pour ranker."
+    ],
+    includes: [
+      "Audit du profil de backlinks et des risques de sur-optimisation",
+      "Selection des pages cibles les plus strategiques",
+      "Strategie d'ancres naturelle et diversifiee",
+      "Recherche de sites, medias et partenaires pertinents",
+      "Outreach qualifie et digital PR selective",
+      "Recuperation de mentions de marque non liees",
+      "Suivi de l'impact des liens sur les pages prioritaires",
+      "Reporting mensuel oriente qualite, pas volume brut",
+    ],
+    steps: [
+      {
+        title: "Audit d'autorite",
+        description:
+          "Nous analysons votre profil de liens, vos ancres, vos pages ciblees et les opportunites les plus credibles."
+      },
+      {
+        title: "Selection des priorites",
+        description:
+          "Nous choisissons les pages a pousser selon leur potentiel SEO et leur valeur commerciale."
+      },
+      {
+        title: "Sourcing et outreach",
+        description:
+          "Nous identifions des sources pertinentes et menons une acquisition de liens structuree et selective."
+      },
+      {
+        title: "Consolidation du profil",
+        description:
+          "Nous veillons a la coherence des ancres, a la diversification et a l'equilibre entre marque, URL et ancres descriptives."
+      },
+      {
+        title: "Mesure d'impact",
+        description:
+          "Nous suivons les mouvements de visibilite et l'effet sur les pages business plutot que de compter seulement les domaines."
+      }
+    ],
+    differentiators: [
+      {
+        title: "Netlinking relie aux pages qui convertissent",
+        description:
+          "Nous evitons les campagnes abstraites et concentrons l'autorite sur les actifs qui soutiennent vos leads et vos revenus."
+      },
+      {
+        title: "Qualite avant volume",
+        description:
+          "Nous preferons moins de liens, mais plus credibles, plus thematiques et plus utiles a votre marque."
+      },
+      {
+        title: "Pilotage editorial et PR",
+        description:
+          "Nous combinons contenus, assets, outreach et digital PR pour construire une autorite plus naturelle."
+      }
+    ],
+    caseStudies: [
+      {
+        title: "Marque ecommerce premium",
+        sector: "E-commerce",
+        challenge:
+          "Le site etait bien optimise on-page mais manquait d'autorite pour depasser les leaders du secteur.",
+        result:
+          "Renforcement des categories business et progression de plusieurs requetes transactionnelles en top 5."
+      },
+      {
+        title: "Editeur SaaS B2B",
+        sector: "SaaS",
+        challenge:
+          "Le contenu existait, mais aucun actif n'etait suffisamment soutenu par des liens de qualite.",
+        result:
+          "Autorite thematique renforcee, meilleures positions sur les pages solutions et hausse des demos demandees."
+      }
+    ],
+    faqs: [
+      {
+        question: "Le netlinking est-il encore important en 2026 ?",
+        answer:
+          "Oui, a condition d'etre propre, pertinent et relie a des pages de qualite. L'autorite reste un signal important pour Google."
+      },
+      {
+        question: "Achetez-vous des liens en masse ?",
+        answer:
+          "Non. Nous privilegions une logique selective, thematique et durable plutot qu'une logique de volume a faible valeur."
+      },
+      {
+        question: "Peut-on faire du netlinking sans contenu ?",
+        answer:
+          "C'est moins efficace. Les meilleurs resultats viennent quand les liens renforcent deja une bonne structure et des pages solides."
+      },
+      {
+        question: "Sur quelles pages faut-il envoyer les liens ?",
+        answer:
+          "Sur les pages qui ont un vrai potentiel business : services, categories, pages solutions ou contenus piliers bien choisis."
+      },
+      {
+        question: "Comment mesurez-vous la qualite ?",
+        answer:
+          "Nous regardons la pertinence thematique, la coherence d'ancre, la credibilite de la source et l'impact reel sur les pages ciblees."
+      }
+    ],
+    relatedServices: [
+      { label: "Audit SEO au Maroc", href: "/audit-seo-maroc" },
+      { label: "SEO Technique au Maroc", href: "/seo-technique-maroc" }
+    ],
+    relatedBlog: {
+      label: "Netlinking Maroc 2026 : ce qui fonctionne encore",
+      href: "/blog/netlinking-maroc-2026"
+    },
+    metaTitle: "Netlinking Maroc - Autorite SEO & Digital PR",
+    metaDescription:
+      "Netlinking au Maroc par I TEC WEB : liens qualitatifs, digital PR et strategie d'autorite pour soutenir vos pages business et vos positions Google.",
+    keywords: [
+      "netlinking maroc",
+      "backlinks maroc",
+      "autorite seo maroc",
+      "digital pr maroc",
+      "liens seo maroc",
+    ],
+    ogImage: "/og/home-og.jpg",
+    ogAlt: "Netlinking au Maroc par I TEC WEB"
+  },
+  {
+    slug: "landing-pages-cro-maroc",
+    h1: "Landing Pages & CRO au Maroc - Plus de leads a trafic egal",
+    serviceLabel: "landing pages et CRO",
+    serviceLabelCapitalized: "Landing pages et CRO",
+    projectLabel: "de landing pages et CRO",
+    heroEyebrow: "Landing pages & conversion",
+    heroSubtitle:
+      "Nous concevons des pages qui clarifient l'offre, rassurent vite et transforment mieux le trafic SEO ou Ads en demandes qualifiees.",
+    kpis: [
+      { value: "+ conv.", label: "objectif principal" },
+      { value: "A/B", label: "logique de test" },
+      { value: "tracking", label: "pilotage data" },
+    ],
+    intro: [
+      "Beaucoup d'entreprises pensent avoir un probleme de trafic alors que la vraie fuite se situe sur la page de destination. Le message n'est pas clair, la preuve sociale arrive trop tard, l'offre n'est pas assez concrete ou le formulaire demande trop d'effort. Dans ce contexte, augmenter le budget SEO ou Ads revient souvent a amplifier une page qui convertit mal.",
+      "Nous concevons des landing pages orientees decision. Structure du message, hierarchy visuelle, preuves, objections, friction, CTA, tracking et logique mobile sont travailles ensemble pour simplifier le choix de l'utilisateur. Nous cherchons la clarte avant l'esthetique decorative.",
+      "Cette offre est ideale si vous investissez deja en SEO ou Google Ads et que vous voulez rentabiliser davantage le trafic. L'objectif est simple : faire progresser vos taux de conversion, augmenter la qualite des leads et donner a votre acquisition un support plus performant."
+    ],
+    includes: [
+      "Audit de la page actuelle et des fuites de conversion",
+      "Clarification de l'offre, des promesses et des CTA",
+      "Wireframe et structure CRO adaptes a votre funnel",
+      "Copywriting de conversion et microcopy rassurante",
+      "Design mobile-first et hiarchie visuelle premium",
+      "Integration du tracking, des events et du CRM",
+      "Mise en place de tests A/B ou hypotheses d'optimisation",
+      "Lecture des performances et recommandations iteratives",
+    ],
+    steps: [
+      {
+        title: "Diagnostic conversion",
+        description:
+          "Nous analysons la page, les donnees et les points de friction qui freinent les soumissions ou les prises de contact."
+      },
+      {
+        title: "Positionnement du message",
+        description:
+          "Nous reformulons l'offre, l'angle et la promesse pour rendre la valeur plus immediate et plus credible."
+      },
+      {
+        title: "Design et architecture",
+        description:
+          "Nous construisons une page claire, orientee preuve, lisible sur mobile et centree sur une seule action principale."
+      },
+      {
+        title: "Tracking et lancement",
+        description:
+          "Les events, formulaires, integrations et sources sont correctement suivis avant mise en ligne."
+      },
+      {
+        title: "Optimisation continue",
+        description:
+          "Nous observons les comportements, testons des variantes et affinons la page selon les donnees reelles."
+      }
+    ],
+    differentiators: [
+      {
+        title: "CRO relie a votre acquisition",
+        description:
+          "Nous pensons la page comme un maillon entre la promesse de l'annonce ou de la requete et la conversion finale."
+      },
+      {
+        title: "Design qui sert le message",
+        description:
+          "Nous evitons les layouts generiques et privilegions une composition lisible, rassurante et strategique."
+      },
+      {
+        title: "Tracking avant intuition",
+        description:
+          "Chaque page est instrumentee pour comprendre ce qui bloque, ce qui convainc et ce qui doit etre reteste."
+      }
+    ],
+    caseStudies: [
+      {
+        title: "Campagne Google Ads B2B",
+        sector: "Lead generation",
+        challenge:
+          "Bon trafic payant mais faible taux de prise de rendez-vous sur une page trop generaliste.",
+        result:
+          "Taux de conversion multiplie par 1,8 apres refonte du message, des preuves et du formulaire."
+      },
+      {
+        title: "Offre premium ecommerce",
+        sector: "E-commerce & acquisition",
+        challenge:
+          "La page de campagne ne differenciait pas assez l'offre et la preuve sociale etait quasi absente.",
+        result:
+          "Baisse du cout par lead et hausse nette de la qualite des demandes entrantes."
+      }
+    ],
+    faqs: [
+      {
+        question: "Quelle difference entre une landing page et une page service ?",
+        answer:
+          "La landing page est concue pour une campagne ou une intention plus ciblee, avec une seule action principale et un discours plus direct."
+      },
+      {
+        question: "Le CRO concerne-t-il aussi le trafic SEO ?",
+        answer:
+          "Oui. Une page SEO peut tres bien ranker mais convertir faiblement. Le CRO aide a mieux monetiser ce trafic organique."
+      },
+      {
+        question: "Faut-il toujours faire des tests A/B ?",
+        answer:
+          "Pas necessairement des le premier jour, mais il faut au minimum poser des hypotheses de test et suivre les donnees correctement."
+      },
+      {
+        question: "Pouvez-vous brancher la page a notre CRM ?",
+        answer:
+          "Oui. Nous integrons formulaires, CRM, pixels, events et outils d'automatisation selon votre stack."
+      },
+      {
+        question: "En combien de temps peut-on lancer ?",
+        answer:
+          "Une landing page peut etre concue et mise en ligne rapidement, souvent en 1 a 3 semaines selon les integrations requises."
+      }
+    ],
+    relatedServices: [
+      { label: "Agence Google Ads au Maroc", href: "/agence-google-ads-maroc" },
+      { label: "Audit SEO au Maroc", href: "/audit-seo-maroc" }
+    ],
+    relatedBlog: {
+      label: "Landing page conversion Maroc",
+      href: "/blog/landing-page-conversion-maroc"
+    },
+    metaTitle: "Landing Pages CRO Maroc - Conversion & Leads",
+    metaDescription:
+      "Landing pages et CRO au Maroc par I TEC WEB : message, preuve, tracking et optimisation continue pour augmenter vos leads et votre rendement d'acquisition.",
+    keywords: [
+      "landing page maroc",
+      "cro maroc",
+      "optimisation conversion maroc",
+      "page de vente maroc",
+      "landing page rabat",
+    ],
+    ogImage: "/og/home-og.jpg",
+    ogAlt: "Landing pages et CRO au Maroc par I TEC WEB"
+  },
+  {
+    slug: "geo-aeo-maroc",
+    h1: "GEO / AEO au Maroc - Visibilite IA, answer engines et contenus citables",
+    serviceLabel: "GEO et AEO",
+    serviceLabelCapitalized: "GEO et AEO",
+    projectLabel: "de GEO et AEO",
+    heroEyebrow: "Visibilite IA",
+    heroSubtitle:
+      "Nous adaptons votre site aux nouvelles surfaces de decouverte : AI Overviews, moteurs generatifs et answer engines.",
+    kpis: [
+      { value: "IA", label: "surface emergente" },
+      { value: "AEO", label: "reponses directes" },
+      { value: "schema", label: "clarte machine" },
+    ],
+    intro: [
+      "Le SEO classique reste central, mais une nouvelle couche de visibilite apparait : AI Overviews, moteurs generatifs, answer engines et agents conversationnels. Les sites qui seront cites demain ne seront pas seulement ceux qui rankent. Ce seront aussi ceux qui presentent une information claire, extractible, credible et facile a relier a une entite forte.",
+      "Notre service GEO / AEO aide I TEC WEB et ses clients a preparer cette transition de maniere pragmatique. Nous structurons les contenus pour les rendre plus citables, plus fiables et mieux interpretes par les modeles : schema, FAQ, blocs reponses, architecture semantique, signaux de confiance, entites coherentes et pages policy utiles.",
+      "L'enjeu n'est pas de courir apres un mot a la mode. L'enjeu est de rendre votre site plus visible dans les nouvelles interfaces de recherche, sans sacrifier le SEO classique. Nous traitons GEO comme une extension logique d'un site bien pense, bien structure et centre sur la valeur reelle."
+    ],
+    includes: [
+      "Audit des contenus extractibles et des reponses a forte valeur",
+      "Structuration AEO : FAQ, definitions, comparatifs et blocs clairs",
+      "Schema markup adapte aux services, articles et entites",
+      "Renforcement des signaux E-E-A-T et des preuves de confiance",
+      "Optimisation des contenus pour citations et reponses synthese",
+      "Mise en place de pages policy utiles (AI policy, ai.txt, llms.txt)",
+      "Maillage entre services, cas clients, blog et preuves",
+      "Suivi de visibilite IA et recommandations evolutives",
+    ],
+    steps: [
+      {
+        title: "Audit GEO",
+        description:
+          "Nous analysons la structure actuelle du site et sa capacite a etre comprise, citee et reutilisee correctement par les moteurs generatifs."
+      },
+      {
+        title: "Priorisation des contenus",
+        description:
+          "Nous identifions les pages qui doivent devenir vos references citables : services, guides, FAQ et pages de confiance."
+      },
+      {
+        title: "Structuration answer-first",
+        description:
+          "Nous reformulons les contenus pour mieux repondre, mieux definir et mieux resumer sans perdre la profondeur business."
+      },
+      {
+        title: "Renforcement des signaux entites",
+        description:
+          "Nous consolidons schema, auteur, marque, preuves, policy et coherence semantique globale."
+      },
+      {
+        title: "Mesure et iteration",
+        description:
+          "Nous observons l'evolution des citations, des impressions et de la visibilite conversationnelle pour ajuster la strategie."
+      }
+    ],
+    differentiators: [
+      {
+        title: "Approche pragmatique et non marketing",
+        description:
+          "Nous appliquons GEO seulement la ou il cree de la valeur reelle, sans vendre de promesses floues."
+      },
+      {
+        title: "Pont entre SEO classique et IA",
+        description:
+          "Le travail realise renforce aussi votre SEO, votre lisibilite editoriale et votre systeme de confiance global."
+      },
+      {
+        title: "Execution technique et editoriale reunies",
+        description:
+          "Nous intervenons a la fois sur la structure du site, le balisage et la facon de rediger des contenus plus citables."
+      }
+    ],
+    caseStudies: [
+      {
+        title: "Site agence premium",
+        sector: "Services digitaux",
+        challenge:
+          "Le site etait visible sur Google mais peu structure pour les reponses generatives et la citation de marque.",
+        result:
+          "Mise en place d'un socle GEO/AEO avec pages policy, FAQ, schemas et contenus mieux extractibles."
+      },
+      {
+        title: "Editeur expertise B2B",
+        sector: "Conseil & expertise",
+        challenge:
+          "Le contenu long etait riche mais peu synthese et difficilement exploitable par des moteurs answer-first.",
+        result:
+          "Refonte des contenus piliers avec meilleure clarte, meilleures reponses courtes et meilleure reutilisabilite."
+      }
+    ],
+    faqs: [
+      {
+        question: "GEO remplace-t-il le SEO classique ?",
+        answer:
+          "Non. GEO complete le SEO classique. Un site mal structure ou peu fiable ne performera ni sur Google ni sur les surfaces IA."
+      },
+      {
+        question: "Qu'est-ce que l'AEO ?",
+        answer:
+          "L'Answer Engine Optimization consiste a structurer vos contenus pour repondre plus directement et etre mieux reutilises dans les moteurs de reponses."
+      },
+      {
+        question: "Faut-il reecrire tout le site ?",
+        answer:
+          "Pas toujours. Nous commencons par les pages a plus forte valeur et les formats qui peuvent le plus facilement devenir citables."
+      },
+      {
+        question: "Comment mesurez-vous la visibilite IA ?",
+        answer:
+          "Avec une combinaison d'observation des citations, de suivi des contenus, d'analyse des pages sources et de signaux indirects de demande de marque."
+      },
+      {
+        question: "Ce service est-il utile pour une PME ?",
+        answer:
+          "Oui si elle depend de sa visibilite organique et veut prendre de l'avance sur des concurrents encore peu prepares a ces nouvelles interfaces."
+      }
+    ],
+    relatedServices: [
+      { label: "Audit SEO au Maroc", href: "/audit-seo-maroc" },
+      { label: "SEO Technique au Maroc", href: "/seo-technique-maroc" }
+    ],
+    relatedBlog: {
+      label: "GEO au Maroc 2026",
+      href: "/blog/geo-maroc-2026"
+    },
+    metaTitle: "GEO AEO Maroc - Visibilite IA & Answer Engines",
+    metaDescription:
+      "GEO et AEO au Maroc par I TEC WEB : structurez votre site pour les moteurs generatifs, answer engines et nouvelles surfaces de visibilite IA.",
+    keywords: [
+      "geo maroc",
+      "aeo maroc",
+      "seo ia maroc",
+      "visibilite ia maroc",
+      "answer engine optimization maroc",
+    ],
+    ogImage: "/og/home-og.jpg",
+    ogAlt: "GEO et AEO au Maroc par I TEC WEB"
+  }
+
 ];
 
 export function getServicePage(slug: string) {

@@ -9,6 +9,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPagesBase = [
     { url: "https://itecweb.net", changeFrequency: "weekly", priority: 1.0 },
     { url: "https://itecweb.net/services", priority: 0.95 },
+    { url: "https://itecweb.net/audit-seo-maroc", priority: 0.9 },
+    { url: "https://itecweb.net/seo-local-rabat", priority: 0.9 },
+    { url: "https://itecweb.net/seo-technique-maroc", priority: 0.9 },
+    { url: "https://itecweb.net/netlinking-maroc", priority: 0.85 },
+    { url: "https://itecweb.net/landing-pages-cro-maroc", priority: 0.85 },
+    { url: "https://itecweb.net/geo-aeo-maroc", priority: 0.85 },
     { url: "https://itecweb.net/agence-web-rabat", priority: 1.0 },
     { url: "https://itecweb.net/creation-site-web-rabat", priority: 0.9 },
     { url: "https://itecweb.net/developpement-saas-maroc", priority: 0.9 },

@@ -1,15 +1,7 @@
 import Link from "next/link";
 import { MapPin, Phone, Mail, Clock, ArrowRight } from "lucide-react";
 import BrandLogo from "@/components/ui/BrandLogo";
-
-const serviceLinks = [
-  { title: "Création de site web à Rabat", href: "/creation-site-web-rabat" },
-  { title: "Développement SaaS au Maroc", href: "/developpement-saas-maroc" },
-  { title: "CRM sur mesure Maroc", href: "/crm-sur-mesure-maroc" },
-  { title: "Agence SEO Rabat", href: "/agence-seo-rabat" },
-  { title: "Google Ads & Social Ads", href: "/agence-google-ads-maroc" },
-  { title: "Design graphique Rabat", href: "/design-graphique-rabat" },
-];
+import { services as serviceLinks } from "@/data/services";
 
 const resourceLinks = [
   { title: "Services", href: "/services" },
@@ -65,8 +57,8 @@ export default function Footer() {
               <BrandLogo variant="light" size="sm" showTagline />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-slate-300">
-              Agence Growth & Digital Systems basée à Rabat. Nous concevons des systèmes
-              d&apos;acquisition mesurables: web, SEO, ads, SaaS et CRM.
+              Agence Growth & Digital Systems basee a Rabat. Nous concevons des systemes
+              d&apos;acquisition mesurables : SEO, Ads, CRO, sites web, SaaS et CRM.
             </p>
             <div className="mt-6 flex items-center gap-3">
               {socialLinks.map((item) => (
@@ -90,9 +82,9 @@ export default function Footer() {
             <h3 className="mb-4 font-heading text-lg font-bold text-white">Services</h3>
             <ul className="space-y-2.5">
               {serviceLinks.map((service) => (
-                <li key={service.href}>
-                  <Link href={service.href} className="text-sm text-slate-300 transition-colors hover:text-white">
-                    {service.title}
+                <li key={service.slug}>
+                  <Link href={`/${service.slug}`} className="text-sm text-slate-300 transition-colors hover:text-white">
+                    {service.shortTitle}
                   </Link>
                 </li>
               ))}

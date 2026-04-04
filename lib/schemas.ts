@@ -1,3 +1,5 @@
+import { services } from "@/data/services";
+
 // JSON-LD Schema Library for I TEC WEB
 // All schemas validated against schema.org specifications
 
@@ -19,6 +21,16 @@ export const localBusinessSchema = {
   "image": "https://itecweb.net/og/home-og.jpg",
   "telephone": "+212660454557",
   "email": "support@itecweb.net",
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "telephone": "+212660454557",
+      "email": "support@itecweb.net",
+      "availableLanguage": ["French", "English", "Arabic"],
+      "areaServed": ["MA", "FR", "BE", "US"],
+    },
+  ],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "32, Rue Ibn Abdoune, Quartier Les Orangers",
@@ -50,13 +62,15 @@ export const localBusinessSchema = {
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Services I TEC WEB",
-    "itemListElement": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Création de site web", "url": "https://itecweb.net/creation-site-web-rabat" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Développement SaaS", "url": "https://itecweb.net/developpement-saas-maroc" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CRM sur mesure", "url": "https://itecweb.net/crm-sur-mesure-maroc" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Marketing digital", "url": "https://itecweb.net/agence-seo-rabat" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Design graphique", "url": "https://itecweb.net/design-graphique-rabat" } },
-    ],
+    "itemListElement": services.map((service) => ({
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": service.title,
+        "url": `https://itecweb.net/${service.slug}`,
+        "description": service.metaDescription,
+      },
+    })),
   },
   "sameAs": [
     "https://web.facebook.com/itecwebs/",
@@ -70,7 +84,8 @@ export const webSiteSchema = {
   "@id": "https://itecweb.net/#website",
   url: "https://itecweb.net",
   name: "I TEC WEB",
-  description: "Agence Digitale 360° à Rabat – Sites Web, SaaS, CRM & Marketing",
+  description:
+    "Agence growth et digital systems à Rabat – SEO, Google Ads, CRO, sites web premium, SaaS et CRM sur mesure.",
   publisher: {
     "@id": "https://itecweb.net/#organization",
   },
@@ -147,10 +162,18 @@ export function articleSchema(post: {
   publishedAt: string;
   modifiedAt?: string;
   image?: string;
+  author?: string;
 }) {
+  const imageUrl = post.image?.startsWith("http")
+    ? post.image
+    : post.image
+      ? `https://itecweb.net${post.image}`
+      : "https://itecweb.net/og/blog-og.jpg";
+
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
+    "@id": `https://itecweb.net/blog/${post.slug}#article`,
     headline: post.title,
     description: post.description,
     url: `https://itecweb.net/blog/${post.slug}`,
@@ -158,8 +181,8 @@ export function articleSchema(post: {
     dateModified: post.modifiedAt || post.publishedAt,
     author: {
       "@type": "Person",
-      name: "Ezzahraoui Ayoub",
-      url: "https://itecweb.net/a-propos",
+      name: post.author || "I TEC WEB Editorial Team",
+      url: "https://itecweb.net/blog",
     },
     publisher: {
       "@type": "Organization",
@@ -169,7 +192,7 @@ export function articleSchema(post: {
         url: "https://itecweb.net/logo.svg",
       },
     },
-    image: post.image || "https://itecweb.net/og/blog-og.jpg",
+    image: imageUrl,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `https://itecweb.net/blog/${post.slug}`,
@@ -187,7 +210,9 @@ export function serviceSchema(service: {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${service.url}#service`,
     name: service.name,
+    serviceType: service.name,
     description: service.description,
     url: service.url,
     provider: {

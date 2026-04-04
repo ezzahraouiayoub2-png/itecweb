@@ -1422,6 +1422,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
     title: post.h1,
     description: post.excerpt,
     slug: post.slug,
+    author: post.author,
     publishedAt: post.publishedAt,
     modifiedAt: post.modifiedAt,
     image:

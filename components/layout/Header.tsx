@@ -1,71 +1,52 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import type { ElementType } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import BrandLogo from "@/components/ui/BrandLogo";
 import {
-  Menu,
-  X,
-  ChevronDown,
-  Globe,
-  Cloud,
-  Users,
-  TrendingUp,
-  BarChart2,
-  Palette,
-  MessageCircle,
   ArrowRight,
+  BarChart2,
+  Bot,
+  ChevronDown,
+  Cloud,
+  Cpu,
+  Globe,
+  LayoutTemplate,
+  Link2,
+  MapPin,
+  Menu,
+  MessageCircle,
+  Search,
+  Users,
+  X,
 } from "lucide-react";
-
-const services = [
-  {
-    title: "Création de sites web",
-    href: "/creation-site-web-rabat",
-    icon: Globe,
-    desc: "Sites vitrines, e-commerce et portails premium",
-  },
-  {
-    title: "Développement SaaS",
-    href: "/developpement-saas-maroc",
-    icon: Cloud,
-    desc: "Produits cloud évolutifs et sécurisés",
-  },
-  {
-    title: "CRM sur mesure",
-    href: "/crm-sur-mesure-maroc",
-    icon: Users,
-    desc: "Pipeline, automatisations et reporting",
-  },
-  {
-    title: "SEO & Growth Marketing",
-    href: "/agence-seo-rabat",
-    icon: TrendingUp,
-    desc: "Trafic qualifié et acquisition rentable",
-  },
-  {
-    title: "Google Ads & Social Ads",
-    href: "/agence-google-ads-maroc",
-    icon: BarChart2,
-    desc: "Campagnes pilotées au ROAS",
-  },
-  {
-    title: "Design graphique",
-    href: "/design-graphique-rabat",
-    icon: Palette,
-    desc: "Identité visuelle et assets de marque",
-  },
-];
+import BrandLogo from "@/components/ui/BrandLogo";
+import { services as serviceList } from "@/data/services";
 
 const navLinks = [
-  { title: "Réalisations", href: "/realisations" },
+  { title: "Services", href: "/services" },
+  { title: "Realisations", href: "/realisations" },
   { title: "Blog", href: "/blog" },
-  { title: "À propos", href: "/a-propos" },
+  { title: "A propos", href: "/a-propos" },
   { title: "Contact", href: "/contact" },
 ];
 
+const iconMap: Record<string, ElementType> = {
+  Search,
+  MapPin,
+  Cpu,
+  Link2,
+  BarChart2,
+  LayoutTemplate,
+  Bot,
+  Globe,
+  Cloud,
+  Users,
+};
+
 const WHATSAPP_MSG = encodeURIComponent(
-  "Bonjour I TEC WEB, je souhaite démarrer un projet digital.",
+  "Bonjour I TEC WEB, je souhaite demarrer un projet digital.",
 );
 
 export default function Header() {
@@ -93,6 +74,14 @@ export default function Header() {
     };
   }, [mobileOpen]);
 
+  const groupedServices = useMemo(
+    () => ({
+      acquisition: serviceList.filter((service) => service.category === "Acquisition & Visibilite"),
+      systems: serviceList.filter((service) => service.category === "Plateformes & Systems"),
+    }),
+    [],
+  );
+
   const clearCloseTimer = useCallback(() => {
     if (closeTimer.current) {
       clearTimeout(closeTimer.current);
@@ -113,7 +102,7 @@ export default function Header() {
   }, [clearCloseTimer]);
 
   const isActive = (href: string) => pathname === href;
-  const isServiceActive = services.some((service) => pathname === service.href);
+  const isServiceActive = serviceList.some((service) => pathname === `/${service.slug}`) || pathname === "/services";
   const solidBg = scrolled || mobileOpen || pathname !== "/";
 
   return (
@@ -127,7 +116,7 @@ export default function Header() {
       >
         <div className="container-max">
           <div className="flex h-16 items-center justify-between md:h-20">
-            <Link href="/" className="inline-flex" aria-label="I TEC WEB – Accueil">
+            <Link href="/" className="inline-flex" aria-label="I TEC WEB - Accueil">
               <BrandLogo variant={solidBg ? "dark" : "light"} size="md" />
             </Link>
 
@@ -161,17 +150,13 @@ export default function Header() {
                 >
                   Services
                   <ChevronDown
-                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                      servicesOpen ? "rotate-180" : ""
-                    }`}
+                    className={`h-3.5 w-3.5 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`}
                     aria-hidden="true"
                   />
                 </button>
                 {isServiceActive && (
                   <span
-                    className={`absolute -bottom-1 left-0 right-0 h-0.5 rounded-full ${
-                      solidBg ? "bg-primary" : "bg-white"
-                    }`}
+                    className={`absolute -bottom-1 left-0 right-0 h-0.5 rounded-full ${solidBg ? "bg-primary" : "bg-white"}`}
                     aria-hidden="true"
                   />
                 )}
@@ -180,72 +165,100 @@ export default function Header() {
                   id="services-menu"
                   onMouseEnter={openServicesMenu}
                   onMouseLeave={scheduleCloseServicesMenu}
-                  className={`absolute left-1/2 top-full z-50 w-[680px] -translate-x-1/2 pt-2 transition-all duration-200 ${
+                  className={`absolute left-1/2 top-full z-50 w-[780px] -translate-x-1/2 pt-3 transition-all duration-200 ${
                     servicesOpen
                       ? "pointer-events-auto translate-y-0 opacity-100"
                       : "pointer-events-none -translate-y-1 opacity-0"
                   }`}
                 >
-                  <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-[0_26px_60px_-40px_rgba(15,23,42,0.45)] backdrop-blur-xl">
-                    <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-4">
-                    <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400">
-                      Expertises Growth
-                    </p>
-                    <Link
-                      href="/services"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-700"
-                    >
-                      Voir toutes les offres
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
+                  <div className="rounded-[1.75rem] border border-slate-200/80 bg-white/95 p-6 shadow-[0_26px_60px_-40px_rgba(15,23,42,0.45)] backdrop-blur-xl">
+                    <div className="mb-5 flex items-center justify-between border-b border-slate-200 pb-4">
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400">
+                          Growth Services
+                        </p>
+                        <p className="mt-1 text-sm text-slate-500">
+                          10 offres structurees pour la visibilite, l'acquisition et les systemes digitaux.
+                        </p>
+                      </div>
+                      <Link
+                        href="/services"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-700"
+                      >
+                        Voir le hub services
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
                     </div>
-                    <div className="grid grid-cols-2 gap-2">
-                      {services.map((service) => {
-                        const Icon = service.icon;
-                        return (
-                          <Link
-                            key={service.href}
-                            href={service.href}
-                            className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-primary-50"
-                          >
-                            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
-                              <Icon className="h-4 w-4" aria-hidden="true" />
-                            </div>
-                            <div>
-                              <p className="text-sm font-semibold leading-snug text-dark">
-                                {service.title}
-                              </p>
-                              <p className="mt-0.5 text-xs text-slate-500">{service.desc}</p>
-                            </div>
-                          </Link>
-                        );
-                      })}
+
+                    <div className="grid grid-cols-2 gap-6">
+                      {[
+                        {
+                          title: "Acquisition & visibilite",
+                          items: groupedServices.acquisition,
+                        },
+                        {
+                          title: "Plateformes & systems",
+                          items: groupedServices.systems,
+                        },
+                      ].map((group) => (
+                        <div key={group.title}>
+                          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400">
+                            {group.title}
+                          </p>
+                          <div className="space-y-1.5">
+                            {group.items.map((service) => {
+                              const Icon = iconMap[service.icon] || Globe;
+                              return (
+                                <Link
+                                  key={service.slug}
+                                  href={`/${service.slug}`}
+                                  className="group flex items-start gap-3 rounded-2xl p-3 transition-colors hover:bg-primary-50"
+                                >
+                                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+                                    <Icon className="h-4 w-4" aria-hidden="true" />
+                                  </div>
+                                  <div>
+                                    <p className="text-sm font-semibold leading-snug text-dark">
+                                      {service.shortTitle}
+                                    </p>
+                                    <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
+                                      {service.menuDescription}
+                                    </p>
+                                  </div>
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
               </div>
 
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`relative flex min-h-[44px] items-center text-sm font-semibold transition-colors ${
-                    isActive(link.href)
-                      ? solidBg
-                        ? "text-primary"
-                        : "text-white"
-                      : solidBg
-                        ? "text-slate-700 hover:text-primary"
-                        : "text-white/85 hover:text-white"
-                  }`}
-                  aria-current={isActive(link.href) ? "page" : undefined}
-                >
-                  {link.title}
-                  {isActive(link.href) && (
-                    <span className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-primary" aria-hidden="true" />
-                  )}
-                </Link>
-              ))}
+              {navLinks
+                .filter((link) => link.href !== "/services")
+                .map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`relative flex min-h-[44px] items-center text-sm font-semibold transition-colors ${
+                      isActive(link.href)
+                        ? solidBg
+                          ? "text-primary"
+                          : "text-white"
+                        : solidBg
+                          ? "text-slate-700 hover:text-primary"
+                          : "text-white/85 hover:text-white"
+                    }`}
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                  >
+                    {link.title}
+                    {isActive(link.href) && (
+                      <span className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-primary" aria-hidden="true" />
+                    )}
+                  </Link>
+                ))}
             </nav>
 
             <div className="hidden items-center gap-3 lg:flex">
@@ -259,11 +272,8 @@ export default function Header() {
                 <MessageCircle className="h-4 w-4 text-whatsapp" aria-hidden="true" />
                 WhatsApp
               </a>
-              <Link
-                href="/contact"
-                className="btn-primary min-h-[44px] rounded-full px-5 py-2.5 text-sm"
-              >
-                Réserver un audit
+              <Link href="/contact" className="btn-primary min-h-[44px] rounded-full px-5 py-2.5 text-sm">
+                Reserver un audit
               </Link>
             </div>
 
@@ -290,7 +300,7 @@ export default function Header() {
           <div className="space-y-6 p-6">
             <div>
               <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400">
-                Services
+                Services principaux
               </p>
               <ul className="space-y-1">
                 <li>
@@ -301,18 +311,21 @@ export default function Header() {
                     Hub services
                   </Link>
                 </li>
-                {services.map((service) => {
-                  const Icon = service.icon;
+                {serviceList.map((service) => {
+                  const Icon = iconMap[service.icon] || Globe;
                   return (
-                    <li key={service.href}>
+                    <li key={service.slug}>
                       <Link
-                        href={service.href}
+                        href={`/${service.slug}`}
                         className="flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-primary-50"
                       >
                         <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary">
                           <Icon className="h-4 w-4" aria-hidden="true" />
                         </div>
-                        <span className="text-sm font-medium text-dark">{service.title}</span>
+                        <div>
+                          <span className="block text-sm font-medium text-dark">{service.shortTitle}</span>
+                          <span className="text-xs text-slate-500">{service.menuDescription}</span>
+                        </div>
                       </Link>
                     </li>
                   );
@@ -322,21 +335,21 @@ export default function Header() {
 
             <div className="border-t border-slate-200/80 pt-5">
               <ul className="space-y-1">
-                {navLinks.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className={`block rounded-xl p-3 text-sm font-medium transition-colors ${
-                        isActive(link.href)
-                          ? "bg-primary-50 text-primary"
-                          : "text-slate-700 hover:bg-slate-50"
-                      }`}
-                      aria-current={isActive(link.href) ? "page" : undefined}
-                    >
-                      {link.title}
-                    </Link>
-                  </li>
-                ))}
+                {navLinks
+                  .filter((link) => link.href !== "/services")
+                  .map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className={`block rounded-xl p-3 text-sm font-medium transition-colors ${
+                          isActive(link.href) ? "bg-primary-50 text-primary" : "text-slate-700 hover:bg-slate-50"
+                        }`}
+                        aria-current={isActive(link.href) ? "page" : undefined}
+                      >
+                        {link.title}
+                      </Link>
+                    </li>
+                  ))}
               </ul>
             </div>
 
@@ -345,7 +358,7 @@ export default function Header() {
                 href="/contact"
                 className="flex min-h-[52px] w-full items-center justify-center rounded-xl bg-primary p-4 text-sm font-semibold text-white"
               >
-                Réserver un audit
+                Reserver un audit
               </Link>
               <a
                 href={`https://wa.me/212660454557?text=${WHATSAPP_MSG}`}

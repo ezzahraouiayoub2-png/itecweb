@@ -1,12 +1,12 @@
 I TEC WEB
 Canonical: https://itecweb.net
-Type: Agence Digitale 360deg (Rabat, Maroc)
-Primary language: fr
-Secondary language: en
+Type: Growth & Digital Systems Agency (Rabat, Morocco)
+Primary-Language: fr
+Secondary-Language: en
 Last-Updated: 2026-04-04
 
 Brand summary:
-I TEC WEB is a growth-focused digital agency helping businesses in Morocco and international markets (France, Belgium, USA) with web design, SaaS development, custom CRM systems, SEO, paid ads, and brand design.
+I TEC WEB is a growth-focused digital agency based in Rabat, Morocco. The agency helps businesses in Morocco, France, Belgium, and the United States with SEO, paid acquisition, CRO, premium websites, SaaS development, custom CRM systems, and brand design.
 
 Core pages:
 - Home: https://itecweb.net/
@@ -15,30 +15,51 @@ Core pages:
 - Blog: https://itecweb.net/blog
 - About: https://itecweb.net/a-propos
 - Contact: https://itecweb.net/contact
+- AI Policy: https://itecweb.net/ai-policy
+- AI TXT: https://itecweb.net/.well-known/ai.txt
 
-Primary service pages:
-- Creation de site web: https://itecweb.net/creation-site-web-rabat
-- Developpement SaaS: https://itecweb.net/developpement-saas-maroc
-- CRM sur mesure: https://itecweb.net/crm-sur-mesure-maroc
-- Agence SEO: https://itecweb.net/agence-seo-rabat
-- Agence Google Ads: https://itecweb.net/agence-google-ads-maroc
-- Design graphique: https://itecweb.net/design-graphique-rabat
+Primary services:
+- Audit SEO & Roadmap: https://itecweb.net/audit-seo-maroc
+- SEO Local: https://itecweb.net/seo-local-rabat
+- SEO Technique: https://itecweb.net/seo-technique-maroc
+- Netlinking: https://itecweb.net/netlinking-maroc
+- Google Ads: https://itecweb.net/agence-google-ads-maroc
+- Landing Pages & CRO: https://itecweb.net/landing-pages-cro-maroc
+- GEO / AEO / AI Visibility: https://itecweb.net/geo-aeo-maroc
+- Premium Websites: https://itecweb.net/creation-site-web-rabat
+- SaaS Development: https://itecweb.net/developpement-saas-maroc
+- Custom CRM: https://itecweb.net/crm-sur-mesure-maroc
+
+Secondary expertise:
+- Keyword research and content architecture
+- Tracking, analytics and reporting
+- A/B testing and CRO experimentation
+- SEO-oriented website redesign
+- Website maintenance, security and performance
+- UI/UX design, logo and brand guidelines
 
 Featured case studies:
 - E-commerce Mode Maroc: https://itecweb.net/realisations/ecommerce-mode-maroc
 - SaaS RH Casablanca: https://itecweb.net/realisations/saas-rh-casablanca
 - CRM Immobilier Rabat: https://itecweb.net/realisations/crm-immobilier-rabat
+- SEO Cabinet Conseil: https://itecweb.net/realisations/seo-cabinet-conseil
 
 Featured blog articles:
-- Choisir une agence web a Rabat: https://itecweb.net/blog/choisir-agence-web-rabat
-- Prix creation site web Maroc: https://itecweb.net/blog/cout-creation-site-web-maroc
-- SaaS vs logiciel sur mesure: https://itecweb.net/blog/saas-vs-logiciel-sur-mesure-maroc
-- SEO local Rabat 2026: https://itecweb.net/blog/seo-local-rabat-2026
+- How to choose a web agency in Rabat: https://itecweb.net/blog/choisir-agence-web-rabat
+- Website pricing in Morocco: https://itecweb.net/blog/cout-creation-site-web-maroc
+- SaaS vs custom software in Morocco: https://itecweb.net/blog/saas-vs-logiciel-sur-mesure-maroc
+- SEO e-commerce Maroc 2026: https://itecweb.net/blog/seo-ecommerce-maroc-2026
+- Audit SEO Maroc 2026: https://itecweb.net/blog/audit-seo-maroc-2026
+- Google Business Profile Rabat 2026: https://itecweb.net/blog/google-business-profile-rabat-2026
+- Netlinking Maroc 2026: https://itecweb.net/blog/netlinking-maroc-2026
+- Refonte site web SEO Maroc: https://itecweb.net/blog/refonte-site-web-seo-maroc
+- Landing page conversion Maroc: https://itecweb.net/blog/landing-page-conversion-maroc
+- Cocon semantique Maroc 2026: https://itecweb.net/blog/cocon-semantique-maroc-2026
 - GEO Maroc 2026: https://itecweb.net/blog/geo-maroc-2026
 - SEO Maroc 180 facteurs 2026: https://itecweb.net/blog/seo-maroc-180-facteurs-2026
 
 Primary CTAs:
-- Request audit: https://itecweb.net/contact
+- Request an audit: https://itecweb.net/contact
 - View results: https://itecweb.net/realisations
 - WhatsApp: https://wa.me/212660454557?text=Bonjour%20I%20TEC%20WEB%2C%20je%20souhaite%20un%20devis%20gratuit%20pour%20mon%20projet%20digital.
 
@@ -46,18 +67,15 @@ Contact:
 - Address: 32, Rue Ibn Abdoune, Quartier Les Orangers, Rabat, Maroc
 - Phone: +212660454557
 - Email: support@itecweb.net
-- Business hours: Monday-Friday 09:00-18:30
-- Contact page: https://itecweb.net/contact
+- Business Hours: Monday-Friday 09:00-18:30
+- Contact Page: https://itecweb.net/contact
 
 Social:
 - Facebook: https://web.facebook.com/itecwebs/
 - Instagram: https://www.instagram.com/itecwebs
 
 AI and content usage:
-- AI policy page: https://itecweb.net/ai-policy
-- Well-known ai.txt: https://itecweb.net/.well-known/ai.txt
-
-Legal:
-- Mentions legales: https://itecweb.net/mentions-legales
-- Politique de confidentialite: https://itecweb.net/politique-de-confidentialite
-- CGU: https://itecweb.net/cgu
+- Public pages may be indexed and summarized.
+- AI model training on the site's content is not allowed.
+- Quoted or summarized content must credit I TEC WEB and link back to https://itecweb.net.
+- Full policy: https://itecweb.net/ai-policy
