@@ -110,14 +110,18 @@ export default function Header() {
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
           solidBg
-            ? "border-b border-slate-200/70 bg-white/94 shadow-[0_20px_40px_-30px_rgba(15,23,42,0.4)] backdrop-blur-xl"
-            : "bg-transparent"
+            ? "border-b border-slate-200/70 bg-white/88 shadow-[0_22px_60px_-34px_rgba(15,23,42,0.28)] backdrop-blur-2xl supports-[backdrop-filter]:bg-white/78"
+            : "bg-gradient-to-b from-[#0B1220]/96 via-[#0B1220]/80 to-transparent"
         }`}
       >
         <div className="container-max">
-          <div className="flex h-16 items-center justify-between md:h-20">
+          <div
+            className={`flex items-center justify-between transition-all duration-300 ${
+              solidBg ? "h-[4.7rem] md:h-[5.1rem]" : "h-[4.9rem] md:h-[5.5rem]"
+            }`}
+          >
             <Link href="/" className="inline-flex" aria-label="I TEC WEB - Accueil">
-              <BrandLogo variant={solidBg ? "dark" : "light"} size="md" />
+              <BrandLogo variant={solidBg ? "dark" : "light"} size="lg" />
             </Link>
 
             <nav className="hidden items-center gap-8 lg:flex" aria-label="Navigation principale">
@@ -141,8 +145,10 @@ export default function Header() {
                       setServicesOpen(false);
                     }
                   }}
-                  className={`flex min-h-[44px] items-center gap-1.5 text-sm font-semibold transition-colors ${
-                    solidBg ? "text-slate-700 hover:text-primary" : "text-white/85 hover:text-white"
+                  className={`relative flex min-h-[44px] items-center gap-1.5 rounded-full px-3 text-sm font-semibold transition-all ${
+                    solidBg
+                      ? `${isServiceActive ? "bg-primary/8 text-primary" : "text-slate-700 hover:bg-slate-100 hover:text-primary"}`
+                      : `${isServiceActive ? "bg-white/10 text-white" : "text-white/95 [text-shadow:0_1px_14px_rgba(2,6,23,0.35)] hover:bg-white/8 hover:text-white"}`
                   }`}
                   aria-expanded={servicesOpen}
                   aria-haspopup="true"
@@ -154,13 +160,6 @@ export default function Header() {
                     aria-hidden="true"
                   />
                 </button>
-                {isServiceActive && (
-                  <span
-                    className={`absolute -bottom-1 left-0 right-0 h-0.5 rounded-full ${solidBg ? "bg-primary" : "bg-white"}`}
-                    aria-hidden="true"
-                  />
-                )}
-
                 <div
                   id="services-menu"
                   onMouseEnter={openServicesMenu}
@@ -242,21 +241,18 @@ export default function Header() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`relative flex min-h-[44px] items-center text-sm font-semibold transition-colors ${
+                    className={`relative flex min-h-[44px] items-center rounded-full px-3 text-sm font-semibold transition-all ${
                       isActive(link.href)
                         ? solidBg
-                          ? "text-primary"
-                          : "text-white"
+                          ? "bg-primary/8 text-primary"
+                          : "bg-white/10 text-white"
                         : solidBg
-                          ? "text-slate-700 hover:text-primary"
-                          : "text-white/85 hover:text-white"
+                          ? "text-slate-700 hover:bg-slate-100 hover:text-primary"
+                          : "text-white/95 [text-shadow:0_1px_14px_rgba(2,6,23,0.35)] hover:bg-white/8 hover:text-white"
                     }`}
                     aria-current={isActive(link.href) ? "page" : undefined}
                   >
                     {link.title}
-                    {isActive(link.href) && (
-                      <span className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-primary" aria-hidden="true" />
-                    )}
                   </Link>
                 ))}
             </nav>
@@ -266,7 +262,11 @@ export default function Header() {
                 href={`https://wa.me/212660454557?text=${WHATSAPP_MSG}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all ${
+                  solidBg
+                    ? "border border-slate-200 bg-white text-slate-800 shadow-sm hover:border-slate-300 hover:bg-slate-50"
+                    : "border border-white/30 bg-white/6 text-white [text-shadow:0_1px_14px_rgba(2,6,23,0.35)] backdrop-blur-md hover:bg-white/12"
+                }`}
                 aria-label="Contacter I TEC WEB sur WhatsApp"
               >
                 <MessageCircle className="h-4 w-4 text-whatsapp" aria-hidden="true" />

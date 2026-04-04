@@ -20,6 +20,8 @@ export interface ServicePageData {
   keywords: string[];
   ogImage: string;
   ogAlt: string;
+  heroImage?: string;
+  heroImageAlt?: string;
 }
 
 export const servicePages: ServicePageData[] = [
@@ -970,7 +972,7 @@ export const servicePages: ServicePageData[] = [
       "roadmap seo 90 jours",
       "diagnostic seo maroc",
     ],
-    ogImage: "/og/home-og.jpg",
+    ogImage: "/og/audit-seo-maroc-og.svg",
     ogAlt: "Audit SEO au Maroc par I TEC WEB"
   },
   {
@@ -1109,7 +1111,7 @@ export const servicePages: ServicePageData[] = [
       "google business profile maroc",
       "seo local maroc",
     ],
-    ogImage: "/og/home-og.jpg",
+    ogImage: "/og/seo-local-rabat-og.svg",
     ogAlt: "SEO local a Rabat par I TEC WEB"
   },
   {
@@ -1248,7 +1250,7 @@ export const servicePages: ServicePageData[] = [
       "indexation google maroc",
       "agence seo technique maroc",
     ],
-    ogImage: "/og/home-og.jpg",
+    ogImage: "/og/seo-technique-maroc-og.svg",
     ogAlt: "SEO technique au Maroc par I TEC WEB"
   },
   {
@@ -1387,7 +1389,7 @@ export const servicePages: ServicePageData[] = [
       "digital pr maroc",
       "liens seo maroc",
     ],
-    ogImage: "/og/home-og.jpg",
+    ogImage: "/og/netlinking-maroc-og.svg",
     ogAlt: "Netlinking au Maroc par I TEC WEB"
   },
   {
@@ -1526,7 +1528,7 @@ export const servicePages: ServicePageData[] = [
       "page de vente maroc",
       "landing page rabat",
     ],
-    ogImage: "/og/home-og.jpg",
+    ogImage: "/og/landing-pages-cro-maroc-og.svg",
     ogAlt: "Landing pages et CRO au Maroc par I TEC WEB"
   },
   {
@@ -1665,7 +1667,7 @@ export const servicePages: ServicePageData[] = [
       "visibilite ia maroc",
       "answer engine optimization maroc",
     ],
-    ogImage: "/og/home-og.jpg",
+    ogImage: "/og/geo-aeo-maroc-og.svg",
     ogAlt: "GEO et AEO au Maroc par I TEC WEB"
   }
 

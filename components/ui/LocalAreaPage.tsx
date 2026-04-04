@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, CheckCircle2, LineChart, ShieldCheck, Target } from "lucide-react";
 import Breadcrumb from "@/components/seo/Breadcrumb";
 import FAQSection from "@/components/seo/FAQSection";
@@ -41,6 +42,9 @@ export default function LocalAreaPage({
   ctaTitle,
   ctaSubtitle,
 }: LocalAreaPageProps) {
+  const areaSlug = breadcrumbUrl.replace("https://itecweb.net/", "");
+  const heroImageSrc = `/images/places/${areaSlug}.svg`;
+  const heroImageAlt = `${heroTitle} - illustration locale I TEC WEB`;
   const differentiators = [
     {
       icon: Target,
@@ -71,29 +75,53 @@ export default function LocalAreaPage({
         />
         <div className="container-max relative">
           <Breadcrumb items={[{ name: breadcrumbName, url: breadcrumbUrl }]} />
-          <div className="mt-8 max-w-4xl">
-            <span className="section-label mb-5 inline-flex text-white/70">
-              <span className="inline-block h-px w-6 bg-primary" aria-hidden="true" />
-              {heroEyebrow}
-            </span>
-            <h1 className="mb-6 font-heading text-4xl font-black leading-tight text-white md:text-6xl">
-              {heroTitle}
-            </h1>
-            <p className="max-w-3xl text-lg leading-relaxed text-slate-300 md:text-xl">
-              {heroSubtitle}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link href="/contact" className="btn-primary px-7 py-3.5">
-                Demander un devis gratuit
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-7 py-3.5 font-semibold text-white/90 transition-colors hover:bg-white/10"
-              >
-                Voir nos services
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+          <div className="mt-8 grid gap-10 lg:grid-cols-[1.06fr_0.94fr] lg:items-start">
+            <div className="max-w-4xl">
+              <span className="section-label mb-5 inline-flex text-white/70">
+                <span className="inline-block h-px w-6 bg-primary" aria-hidden="true" />
+                {heroEyebrow}
+              </span>
+              <h1 className="mb-6 font-heading text-4xl font-black leading-tight text-white md:text-6xl">
+                {heroTitle}
+              </h1>
+              <p className="max-w-3xl text-lg leading-relaxed text-slate-300 md:text-xl">
+                {heroSubtitle}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link href="/contact" className="btn-primary px-7 py-3.5">
+                  Demander un devis gratuit
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-7 py-3.5 font-semibold text-white/90 transition-colors hover:bg-white/10"
+                >
+                  Voir nos services
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
+
+            <aside className="overflow-hidden rounded-[1.85rem] border border-white/10 bg-white/[0.05] shadow-[0_30px_60px_-45px_rgba(15,23,42,0.82)] backdrop-blur-sm">
+              <div className="border-b border-white/10 px-6 py-4">
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-slate-400">
+                  Presence locale
+                </p>
+                <p className="mt-1 font-heading text-xl font-bold text-white">
+                  Une execution pensee pour {areaName}
+                </p>
+              </div>
+              <div className="px-4 pb-4 pt-3">
+                <div className="overflow-hidden rounded-[1.4rem] border border-white/10 bg-dark/30">
+                  <Image
+                    src={heroImageSrc}
+                    alt={heroImageAlt}
+                    width={960}
+                    height={720}
+                    className="h-auto w-full object-cover"
+                  />
+                </div>
+              </div>
+            </aside>
           </div>
 
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

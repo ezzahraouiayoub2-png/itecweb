@@ -1,0 +1,29 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="100" y1="60" x2="1100" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#121A2C"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="210" y1="470" x2="980" y2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F766E"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(900 160) rotate(90) scale(210 210)">
+      <stop stop-color="#2563EB" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" rx="32" fill="url(#bg)"/>
+  <circle cx="900" cy="160" r="210" fill="url(#glow)"/>
+  <rect x="56" y="56" width="1088" height="518" rx="28" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="96" y="132" fill="#94A3B8" font-size="18" letter-spacing="5" font-weight="700" font-family="Arial, Helvetica, sans-serif">I TEC WEB</text>
+  <text x="96" y="255" fill="white" font-size="68" font-weight="800" font-family="Arial, Helvetica, sans-serif">SEO technique</text>
+  <text x="96" y="320" fill="#CBD5E1" font-size="28" font-weight="500" font-family="Arial, Helvetica, sans-serif">Maroc · Architecture, crawl et performance</text>
+  <rect x="96" y="390" width="250" height="60" rx="18" fill="url(#accent)"/>
+  <text x="142" y="428" fill="white" font-size="25" font-weight="700" font-family="Arial, Helvetica, sans-serif">Agence premium</text>
+  <rect x="750" y="154" width="320" height="200" rx="28" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.10)"/>
+  <path d="M796 305C842 245 890 222 940 222C1001 222 1047 256 1088 314" stroke="url(#accent)" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="862" cy="256" r="12" fill="#2563EB"/>
+  <circle cx="978" cy="241" r="12" fill="#0F766E"/>
+  <circle cx="1050" cy="283" r="12" fill="white" fill-opacity="0.72"/>
+</svg>

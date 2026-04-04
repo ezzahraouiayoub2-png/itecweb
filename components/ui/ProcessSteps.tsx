@@ -16,25 +16,39 @@ export default function ProcessSteps({
     <section aria-labelledby="process-heading">
       <h2
         id="process-heading"
-        className="text-3xl md:text-4xl font-heading font-bold text-dark mb-10"
+        className="mb-4 font-heading text-3xl font-bold text-white md:text-4xl"
       >
         {title}
       </h2>
+      <p className="mb-10 max-w-3xl text-base leading-relaxed text-slate-300 md:text-lg">
+        Un process structure, lisible et cadence pour reduire le risque, accelerer les decisions
+        et garder l&apos;equipe alignee jusqu&apos;a la mise en production.
+      </p>
       <ol className="grid gap-6 md:grid-cols-2">
         {steps.map((step, index) => (
-          <li key={index} className="relative bg-white border border-slate-200/70 rounded-2xl p-6 shadow-[0_14px_35px_-28px_rgba(15,23,42,0.35)]">
-            <div className="flex items-center gap-4 mb-3">
+          <li
+            key={index}
+            className="relative overflow-hidden rounded-[1.7rem] border border-white/10 bg-white/[0.04] p-6 shadow-[0_24px_50px_-34px_rgba(2,6,23,0.8)] backdrop-blur-sm"
+          >
+            <div
+              className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-primary/70 via-accent/50 to-transparent"
+              aria-hidden="true"
+            />
+            <div className="mb-4 flex items-center gap-4">
               <span
-                className="flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white text-sm font-bold"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-primary/30 bg-primary/15 text-sm font-bold text-white"
                 aria-hidden="true"
               >
-                {index + 1}
+                {(index + 1).toString().padStart(2, "0")}
               </span>
-              <h3 className="text-lg font-heading font-bold text-dark">
-                {step.title}
-              </h3>
+              <div>
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-slate-400">
+                  Etape
+                </p>
+                <h3 className="font-heading text-lg font-bold text-white">{step.title}</h3>
+              </div>
             </div>
-            <p className="text-slate-600 leading-relaxed text-sm">{step.description}</p>
+            <p className="text-sm leading-relaxed text-slate-300">{step.description}</p>
           </li>
         ))}
       </ol>

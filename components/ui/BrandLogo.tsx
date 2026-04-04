@@ -1,11 +1,12 @@
 interface BrandLogoProps {
   variant?: "light" | "dark";
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   showTagline?: boolean;
 }
 
-function LogoMark({ light, size }: { light: boolean; size: "sm" | "md" }) {
-  const boxSize = size === "sm" ? "h-8 w-8" : "h-10 w-10";
+function LogoMark({ light, size }: { light: boolean; size: "sm" | "md" | "lg" }) {
+  const boxSize =
+    size === "sm" ? "h-8 w-8 rounded-xl" : size === "lg" ? "h-12 w-12 rounded-2xl" : "h-10 w-10 rounded-xl";
 
   return (
     <span
@@ -46,19 +47,30 @@ export default function BrandLogo({
   showTagline = false,
 }: BrandLogoProps) {
   const isLight = variant === "light";
-  const titleSize = size === "sm" ? "text-[0.95rem]" : "text-[1.06rem]";
+  const titleSize =
+    size === "sm" ? "text-[0.95rem]" : size === "lg" ? "text-[1.28rem] md:text-[1.36rem]" : "text-[1.08rem]";
+  const gapSize = size === "lg" ? "gap-3.5" : "gap-3";
 
   return (
-    <span className="inline-flex items-center gap-3">
+    <span className={`inline-flex items-center ${gapSize}`}>
       <LogoMark light={isLight} size={size} />
 
       <span className="flex min-w-0 flex-col leading-none">
         <span
           className={`font-heading font-extrabold tracking-[0.08em] ${titleSize} ${
-            isLight ? "text-white" : "text-ink"
+            isLight ? "text-white drop-shadow-[0_1px_10px_rgba(15,23,42,0.42)]" : "text-slate-900"
           }`}
         >
-          I TEC <span className="text-primary">WEB</span>
+          <span className={isLight ? "text-white/92" : "text-slate-900"}>I TEC </span>
+          <span
+            className={`bg-gradient-to-r bg-clip-text text-transparent ${
+              isLight
+                ? "from-[#7DD3FC] via-[#60A5FA] to-[#6366F1]"
+                : "from-primary via-[#2563EB] to-accent"
+            }`}
+          >
+            WEB
+          </span>
         </span>
         {showTagline && (
           <span

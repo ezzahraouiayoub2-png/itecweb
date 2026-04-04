@@ -1,0 +1,45 @@
+<svg width="1600" height="1200" viewBox="0 0 1600 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="180" y1="120" x2="1420" y2="1020" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#111C34"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="260" y1="890" x2="1250" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F766E"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1180 270) rotate(90) scale(320 320)">
+      <stop stop-color="#14B8A6" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(420 900) rotate(90) scale(280 280)">
+      <stop stop-color="#0F766E" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#0F766E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1200" rx="48" fill="url(#bg)"/>
+  <circle cx="1180" cy="270" r="320" fill="url(#glowA)"/>
+  <circle cx="420" cy="900" r="280" fill="url(#glowB)"/>
+  <rect x="110" y="120" width="1380" height="960" rx="38" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)"/>
+  <rect x="140" y="150" width="700" height="900" rx="32" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)"/>
+  <rect x="900" y="215" width="560" height="240" rx="28" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)"/>
+  <rect x="900" y="500" width="560" height="520" rx="28" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)"/>
+  <path d="M960 810C1042 720 1102 680 1166 680C1244 680 1303 735 1360 820" stroke="url(#accent)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M960 888C1020 840 1084 812 1150 812C1239 812 1302 853 1360 924" stroke="rgba(255,255,255,0.22)" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="1076" cy="738" r="18" fill="#14B8A6"/>
+  <circle cx="1218" cy="770" r="18" fill="#0F766E"/>
+  <circle cx="1326" cy="848" r="18" fill="white" fill-opacity="0.72"/>
+  <rect x="190" y="250" width="280" height="18" rx="9" fill="rgba(255,255,255,0.18)"/>
+  <rect x="190" y="308" width="340" height="18" rx="9" fill="rgba(255,255,255,0.10)"/>
+  <rect x="190" y="366" width="300" height="18" rx="9" fill="rgba(255,255,255,0.10)"/>
+  <text x="190" y="510" fill="white" font-size="84" font-weight="800" font-family="Arial, Helvetica, sans-serif">CRM sur mesure</text>
+  <text x="190" y="580" fill="#CBD5E1" font-size="34" font-weight="500" font-family="Arial, Helvetica, sans-serif">Maroc · Pipeline, automation et reporting</text>
+  <text x="190" y="665" fill="#94A3B8" font-size="22" letter-spacing="8" font-weight="700" font-family="Arial, Helvetica, sans-serif">I TEC WEB</text>
+  <rect x="190" y="736" width="220" height="72" rx="24" fill="url(#accent)"/>
+  <text x="238" y="780" fill="white" font-size="28" font-weight="700" font-family="Arial, Helvetica, sans-serif">Strategie</text>
+  <rect x="440" y="736" width="220" height="72" rx="24" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)"/>
+  <text x="503" y="780" fill="white" font-size="28" font-weight="700" font-family="Arial, Helvetica, sans-serif">ROI</text>
+  <rect x="950" y="275" width="460" height="32" rx="16" fill="rgba(255,255,255,0.12)"/>
+  <rect x="950" y="335" width="360" height="22" rx="11" fill="rgba(255,255,255,0.08)"/>
+  <rect x="950" y="380" width="288" height="22" rx="11" fill="rgba(255,255,255,0.08)"/>
+</svg>
