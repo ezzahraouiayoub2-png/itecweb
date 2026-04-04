@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ArrowLeft, Clock, Calendar, User, Tag } from "lucide-react";
 import Breadcrumb from "@/components/seo/Breadcrumb";
 import SchemaOrg from "@/components/seo/SchemaOrg";
@@ -44,6 +45,16 @@ export async function generateMetadata({
       title: "SEO local Rabat 2026 : plan d'action | I TEC WEB",
       description:
         "Méthode SEO local pour entreprises à Rabat : Google Business Profile, pages locales, avis clients, netlinking et KPI pour générer plus de leads qualifiés.",
+    },
+    "geo-maroc-2026": {
+      title: "GEO Maroc 2026 : ranker dans les moteurs IA | I TEC WEB",
+      description:
+        "Guide GEO au Maroc : méthode pour apparaître dans ChatGPT, Gemini et Perplexity en combinant SEO technique, E-E-A-T et stratégie éditoriale orientée business.",
+    },
+    "seo-maroc-180-facteurs-2026": {
+      title: "SEO Maroc 2026 : 180 facteurs Google | I TEC WEB",
+      description:
+        "Guide expert des 180 facteurs SEO pour le Maroc : technique, contenu, autorité, local SEO, GEO et conversion. Plan actionnable pour dominer Google.",
     },
   };
 
@@ -634,6 +645,552 @@ function SeoLocalRabatContent() {
   );
 }
 
+
+
+function GeoMarocContent() {
+  return (
+    <div className="prose-content">
+      <p className="lead">
+        En 2026, le SEO au Maroc ne se joue plus uniquement sur Google Search. Vos clients
+        posent désormais leurs questions à ChatGPT, Gemini, Perplexity et aux expériences de
+        recherche assistées par l&apos;IA. Si votre marque n&apos;apparaît pas dans ces réponses, vous
+        perdez une partie croissante de la demande qualifiée.
+      </p>
+      <p>
+        C&apos;est là que le GEO (Generative Engine Optimization) devient stratégique. Le GEO ne
+        remplace pas le SEO: il l&apos;étend. L&apos;objectif est de structurer votre site pour être cité
+        comme source fiable dans les réponses générées par l&apos;IA. Pour le marché marocain,
+        cela signifie combiner signaux de confiance locale, expertise métier réelle et contenu
+        actionnable.
+      </p>
+
+      <h2>GEO au Maroc: définition simple et impact business</h2>
+      <p>
+        Le GEO consiste à optimiser vos contenus pour deux usages simultanés: le classement
+        dans les SERP classiques et la citation dans les réponses IA. Concrètement, vous devez
+        publier des pages claires, vérifiables, bien structurées et reliées à des preuves (cas
+        clients, données, sources, auteur identifié).
+      </p>
+      <p>
+        Pour une entreprise marocaine, le bénéfice est direct: vous devenez visible plus tôt dans
+        le parcours de décision. Au lieu d&apos;être découvert uniquement après un clic Google,
+        vous pouvez être recommandé directement dans la réponse IA quand un prospect cherche
+        une agence SEO à Rabat, un prestataire SaaS au Maroc ou une stratégie d&apos;acquisition.
+      </p>
+
+      <h2>Ce que nous apprend la référence des 180 facteurs (09/2025)</h2>
+      <p>
+        Le document <strong>Google&apos;s Top 180 Facteurs de Classement (09/2025)</strong> rappelle
+        un principe clé: il faut prioriser les leviers qui influencent la qualité perçue, pas les
+        anciennes tactiques isolées.
+      </p>
+      <ul>
+        <li><strong>#56 Contenu utile:</strong> priorité absolue pour répondre précisément à l&apos;intention.</li>
+        <li><strong>#18 Vitesse et Core Web Vitals:</strong> expérience fluide = meilleure performance globale.</li>
+        <li><strong>#35 Maillage interne:</strong> les liens internes hiérarchisent vos pages business.</li>
+        <li><strong>#57 Informations de contact:</strong> signal de confiance déterminant pour les services.</li>
+        <li><strong>#10 Title pertinent:</strong> impact fort sur la compréhension thématique et le CTR.</li>
+      </ul>
+      <p>
+        En GEO, ces facteurs deviennent encore plus critiques: les moteurs IA privilégient les
+        contenus compréhensibles, sourcés et cohérents sur l&apos;ensemble du site.
+      </p>
+
+      <h2>Le framework GEO + SEO pour ranker au Maroc</h2>
+      <h3>1. Clarifier l&apos;intention réelle derrière chaque requête</h3>
+      <p>
+        Une requête comme &quot;agence web Rabat&quot; n&apos;a pas la même intention que
+        &quot;prix site web Maroc&quot; ou &quot;SaaS vs sur mesure&quot;. Créez une page dédiée par intention,
+        avec une promesse claire, des preuves et une CTA unique.
+      </p>
+
+      <h3>2. Structurer le contenu pour humains + IA</h3>
+      <p>
+        Utilisez une hiérarchie propre (H1, H2, H3), des listes courtes, des définitions nettes,
+        des tableaux comparatifs et des FAQ concrètes. Les modèles IA extraient mieux les
+        réponses quand la structure est explicite et logique.
+      </p>
+
+      <h3>3. Renforcer l&apos;E-E-A-T local</h3>
+      <p>
+        Ajoutez un auteur identifié, une page À propos crédible, une adresse vérifiable, des cas
+        clients marocains et des résultats chiffrés. Sans preuve, votre contenu peut être lu mais
+        rarement recommandé par les moteurs IA.
+      </p>
+
+      <h3>4. Travailler les entités et le maillage thématique</h3>
+      <p>
+        Reliez vos pages entre elles de façon intelligente: services, études de cas, blog, FAQ,
+        contact. Exemple: un article GEO doit renvoyer vers votre page
+        <Link href="/agence-seo-rabat"> agence SEO Rabat</Link>, puis vers
+        <Link href="/realisations"> vos réalisations</Link> et votre
+        <Link href="/contact"> page de conversion</Link>.
+      </p>
+
+      <h2>Plan d&apos;action 90 jours pour une entreprise marocaine</h2>
+      <h3>Jours 1-30: fondations</h3>
+      <ul>
+        <li>Audit technique (indexation, vitesse, duplication, erreurs de structure)</li>
+        <li>Mapping des requêtes business par intention</li>
+        <li>Optimisation des pages services les plus rentables</li>
+      </ul>
+
+      <h3>Jours 31-60: publication orientée décision</h3>
+      <ul>
+        <li>Création de contenus pilier (guides, comparatifs, FAQ avancées)</li>
+        <li>Ajout de micro-cas clients avec résultats chiffrés</li>
+        <li>Déploiement de données structurées adaptées (Organization, Service, FAQ, Article)</li>
+      </ul>
+
+      <h3>Jours 61-90: autorité et conversion</h3>
+      <ul>
+        <li>Acquisition de backlinks pertinents (qualité locale et sectorielle)</li>
+        <li>Optimisation du CTR sur titles/meta des pages en page 2</li>
+        <li>Amélioration CRO des pages qui reçoivent le trafic organique</li>
+      </ul>
+
+      <h2>Erreurs GEO fréquentes au Maroc</h2>
+      <ul>
+        <li>Publier du contenu long sans angle business clair</li>
+        <li>Copier des articles concurrents sans données propres</li>
+        <li>Multiplier les pages locales quasi dupliquées</li>
+        <li>Négliger la preuve (avis, résultats, auteur, contact)</li>
+        <li>Oublier l&apos;objectif final: transformer la visibilité en leads</li>
+      </ul>
+
+      <h2>KPI à suivre pour mesurer votre GEO</h2>
+      <p>Suivez un tableau de bord simple et orienté revenus:</p>
+      <ul>
+        <li>Trafic organique qualifié par page d&apos;entrée</li>
+        <li>CTR des requêtes business prioritaires</li>
+        <li>Nombre de leads organiques par source</li>
+        <li>Taux de conversion des pages services</li>
+        <li>Mentions de marque et citations externes</li>
+      </ul>
+
+      <h2>FAQ - GEO Maroc 2026</h2>
+      <div className="space-y-5 my-6">
+        {[
+          {
+            q: "Le GEO remplace-t-il le SEO classique ?",
+            a: "Non. Le GEO complète le SEO. Vous devez conserver des fondations techniques solides, un contenu utile et une stratégie de liens pertinente. Le GEO ajoute une couche d'optimisation pour les réponses génératives.",
+          },
+          {
+            q: "Combien de temps pour voir des résultats GEO ?",
+            a: "Les premiers signaux apparaissent souvent en 6 à 12 semaines, surtout si votre site a déjà une base SEO correcte. Les résultats stables se consolident généralement entre 3 et 6 mois.",
+          },
+          {
+            q: "Quelles pages optimiser en premier ?",
+            a: "Commencez par les pages qui influencent directement le chiffre d'affaires: pages services, cas clients et page contact. Ensuite, déployez des contenus d'autorité qui soutiennent ces pages par maillage interne.",
+          },
+          {
+            q: "Une PME marocaine peut-elle concurrencer de grandes marques ?",
+            a: "Oui, si elle est plus spécifique, plus claire et plus crédible sur son segment. Les moteurs IA valorisent de plus en plus la pertinence contextuelle et la qualité de réponse, pas uniquement la taille de la marque.",
+          },
+        ].map(({ q, a }) => (
+          <div key={q} className="bg-gray-50 rounded-xl p-5 border border-gray-200">
+            <h3 className="font-semibold text-dark mb-2 text-base">{q}</h3>
+            <p className="text-gray-600 text-sm leading-relaxed">{a}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2>Conclusion</h2>
+      <p>
+        Le GEO au Maroc est une opportunité majeure pour les marques qui veulent prendre de
+        l&apos;avance. En combinant SEO technique, contenu de qualité, signaux de confiance et
+        architecture orientée conversion, vous pouvez devenir une référence citée à la fois par
+        Google et par les moteurs IA.
+      </p>
+      <p>
+        Si vous voulez un plan concret adapté à votre secteur, découvrez notre
+        <Link href="/agence-seo-rabat"> accompagnement SEO &amp; Growth</Link> ou
+        demandez un audit via notre <Link href="/contact">page contact</Link>.
+      </p>
+    </div>
+  );
+}
+
+
+
+function SeoMaroc180FacteursContent() {
+  const sections = [
+    {
+      title: "Pilier 1 - Domaine, marque, confiance (1-18)",
+      start: 1,
+      items: [
+        "Choisir un domaine propre avec un historique sans spam.",
+        "Analyser l'historique du domaine avant toute migration.",
+        "Eviter les changements de domaine non necessaires.",
+        "Mettre en place des redirections 301 propres en cas de migration.",
+        "Uniformiser le nom de marque sur tous les canaux.",
+        "Publier une page A propos solide avec expertise reelle.",
+        "Afficher adresse, telephone et email professionnel visibles.",
+        "Maintenir des pages legales completes et a jour.",
+        "Consolider les profils sociaux officiels de la marque.",
+        "Travailler la reputation de marque avec des preuves concretes.",
+        "Renforcer la coherence visuelle et editoriale du site.",
+        "Eviter les promesses marketing non verifiables.",
+        "Montrer des cas clients avec contexte, action et resultat.",
+        "Mettre a jour regulierement les informations d'entreprise.",
+        "Maintenir une politique de securite et confidentialite claire.",
+        "Construire une demande de marque (brand search) sur la duree.",
+        "Rendre le positionnement de marque immediatement compréhensible.",
+        "Prioriser la confiance percue avant l'agressivite commerciale.",
+      ],
+    },
+    {
+      title: "Pilier 2 - Intentions de recherche et architecture (19-36)",
+      start: 19,
+      items: [
+        "Mapper les mots-cles par intention (info, commerciale, transactionnelle).",
+        "Associer une page a une intention principale.",
+        "Eviter la cannibalisation entre pages proches.",
+        "Structurer le site en clusters thematiques.",
+        "Definir pages pilier et pages support.",
+        "Reduire la profondeur de clic des pages business.",
+        "Utiliser des slugs courts et lisibles.",
+        "Construire une taxonomie stable et coherente.",
+        "Planifier un maillage interne strategique.",
+        "Relier chaque article a une page service pertinente.",
+        "Utiliser des ancres naturelles et contextuelles.",
+        "Supprimer les pages orphelines.",
+        "Renforcer la page hub des services.",
+        "Eviter les pages locales quasi dupliquees.",
+        "Creer des landings locales vraiment utiles.",
+        "Maintenir un sitemap XML propre et actualise.",
+        "Prioriser l'indexation des pages a forte valeur commerciale.",
+        "Verifier la coherence globale de l'arborescence.",
+      ],
+    },
+    {
+      title: "Pilier 3 - On-page SEO semantique (37-54)",
+      start: 37,
+      items: [
+        "Rédiger un title unique et clair pour chaque page.",
+        "Optimiser le title pour l'intention et le CTR.",
+        "Conserver des titles lisibles sans suroptimisation.",
+        "Ecrire des meta descriptions orientees benefice.",
+        "Utiliser un H1 unique et naturel.",
+        "Structurer le contenu avec des H2 et H3 logiques.",
+        "Donner la reponse principale des le debut de page.",
+        "Utiliser des variantes semantiques pertinentes.",
+        "Eviter le keyword stuffing.",
+        "Ameliorer la scannabilite avec listes et sous-titres.",
+        "Ajouter des tableaux comparatifs quand utile.",
+        "Favoriser des paragraphes courts et precis.",
+        "Renforcer la lisibilite mobile.",
+        "Ajouter des liens sortants vers des sources fiables.",
+        "Maintenir la coherence title, H1 et corps de contenu.",
+        "Utiliser des snippets FAQ quand ils apportent une vraie valeur.",
+        "Optimiser les medias pour soutenir le message principal.",
+        "Aligner totalement la page avec l'intention utilisateur.",
+      ],
+    },
+    {
+      title: "Pilier 4 - Qualite editoriale, E-E-A-T, preuves (55-72)",
+      start: 55,
+      items: [
+        "Publier du contenu utile avant tout.",
+        "Repondre a un probleme reel du lecteur.",
+        "Identifier clairement l'auteur et son expertise.",
+        "Afficher bio, experience et specialite.",
+        "Utiliser des exemples terrains marocains.",
+        "Montrer des resultats chiffres et verifiables.",
+        "Distinguer faits, analyse et opinion.",
+        "Ajouter date de publication et de mise a jour.",
+        "Actualiser les contenus strategiques regulierement.",
+        "Eviter les contenus generiques sans profondeur.",
+        "Citer des references credibles.",
+        "Creer un angle editorial original.",
+        "Couvrir le sujet de maniere complete sans dilution.",
+        "Ajouter des FAQ orientees objections business.",
+        "Injecter des preuves dans chaque page cle.",
+        "Employer un ton expert, clair et credible.",
+        "Aider le lecteur a prendre une decision concrete.",
+        "Mesurer l'impact business du contenu publie.",
+      ],
+    },
+    {
+      title: "Pilier 5 - Technique, crawl, indexation, performance (73-90)",
+      start: 73,
+      items: [
+        "Verifier l'indexabilite reelle des pages cibles.",
+        "Corriger les erreurs 4xx et 5xx prioritaires.",
+        "Nettoyer les redirections en chaine.",
+        "Standardiser les versions URL (www/non-www).",
+        "Forcer HTTPS sur l'ensemble du site.",
+        "Configurer des canonicals corrects.",
+        "Controler les parametres URL indexables.",
+        "Optimiser le crawl budget.",
+        "Minifier CSS et JS de maniere sure.",
+        "Ameliorer le LCP des pages critiques.",
+        "Maintenir un CLS stable proche de zero.",
+        "Ameliorer l'INP pour une interaction fluide.",
+        "Optimiser toutes les images (format, taille, poids).",
+        "Activer lazy loading hors zone visible.",
+        "Reduire les scripts tiers non essentiels.",
+        "Configurer cache navigateur et serveur.",
+        "Precharger uniquement les ressources critiques.",
+        "Tester en priorite l'experience mobile reelle.",
+      ],
+    },
+    {
+      title: "Pilier 6 - UX, persuasion et conversion (91-108)",
+      start: 91,
+      items: [
+        "Afficher une proposition de valeur claire au premier ecran.",
+        "Definir un CTA principal par section cle.",
+        "Placer les CTA aux points de decision.",
+        "Maintenir la coherence texte bouton et promesse.",
+        "Positionner des preuves pres des CTA.",
+        "Reduire les frictions negatives dans les formulaires.",
+        "Conserver des formulaires courts et qualifies.",
+        "Proposer plusieurs canaux de contact (WhatsApp, appel, email).",
+        "Garantir une lisibilite mobile excellente.",
+        "Respecter un contraste visuel fort.",
+        "Construire une hierarchie visuelle evidente.",
+        "Eviter popups et interstitiels intrusifs.",
+        "Uniformiser les styles de boutons sur tout le site.",
+        "Rassurer avec microcopy claire (delai de reponse, engagement).",
+        "Expliquer les prochaines etapes apres conversion.",
+        "Clarifier budgets, delais et perimetre du service.",
+        "Mesurer la conversion par page d'entree SEO.",
+        "Optimiser en continu les pages a fort trafic mais faible conversion.",
+      ],
+    },
+    {
+      title: "Pilier 7 - Donnees structurees, entites et GEO (109-126)",
+      start: 109,
+      items: [
+        "Implémenter Organization ou LocalBusiness schema proprement.",
+        "Ajouter Service schema sur chaque page service.",
+        "Ajouter Article schema sur les articles de blog.",
+        "Ajouter FAQ schema si la FAQ est visible.",
+        "Mettre en place Breadcrumb schema.",
+        "Valider tous les JSON-LD sans erreur.",
+        "Maintenir coherence NAP sur tout l'ecosysteme.",
+        "Declarer clairement les zones desservies.",
+        "Relier l'auteur a une identite credible.",
+        "Structurer les pages pour extraction par moteurs IA.",
+        "Favoriser definitions courtes et precises.",
+        "Utiliser tableaux comparatifs lisibles.",
+        "Relier services, cas, FAQ et articles via maillage entites.",
+        "Publier des politiques IA claires (ai-policy, ai.txt).",
+        "Rendre le contenu facilement citable.",
+        "Renforcer la coherence semantique site-wide.",
+        "Combiner GEO et SEO classique dans une seule strategie.",
+        "Mesurer la visibilite conversationnelle de la marque.",
+      ],
+    },
+    {
+      title: "Pilier 8 - Autorite, backlinks et digital PR (127-144)",
+      start: 127,
+      items: [
+        "Prioriser la qualite des domaines referents.",
+        "Chercher la pertinence thematique avant le volume.",
+        "Chercher la pertinence geographique pour le Maroc.",
+        "Diversifier les types de sources.",
+        "Eviter les reseaux de liens artificiels.",
+        "Maintenir un profil d'ancres naturel.",
+        "Limiter les ancres exact match aggressives.",
+        "Obtenir des liens vers pages business cle.",
+        "Creer des actifs linkables (guides, etudes, outils).",
+        "Activer des relations presse sectorielles.",
+        "Transformer les partenariats en mentions qualifiees.",
+        "Recuperer les mentions non liees.",
+        "Auditer les liens toxiques regulierement.",
+        "Suivre la croissance nette des domaines referents.",
+        "Reparer les liens entrants casses.",
+        "Travailler l'autorite sur un horizon long terme.",
+        "Mesurer l'effet netlinking sur positions et leads.",
+        "Documenter un process netlinking durable.",
+      ],
+    },
+    {
+      title: "Pilier 9 - Local SEO Maroc (145-162)",
+      start: 145,
+      items: [
+        "Optimiser Google Business Profile a 100%.",
+        "Choisir des categories GBP precises.",
+        "Uniformiser NAP sur site, GBP et annuaires.",
+        "Ajouter des photos locales authentiques.",
+        "Publier regulierement sur GBP.",
+        "Collecter des avis clients detailles.",
+        "Repondre systematiquement aux avis.",
+        "Creer des pages locales reellement utiles.",
+        "Adapter le discours au contexte marocain.",
+        "Afficher des preuves locales concretes.",
+        "Maintenir des citations locales coherentes.",
+        "Obtenir des liens de l'ecosysteme local.",
+        "Afficher carte, itineraire et contacts clairs.",
+        "Communiquer des horaires verifiables.",
+        "Cibler les requetes service + ville + intention.",
+        "Suivre appels, clics et demandes d'itineraire.",
+        "Distinguer SEO local et SEO national.",
+        "Piloter le local SEO avec des KPI business.",
+      ],
+    },
+    {
+      title: "Pilier 10 - Anti-spam, gouvernance et pilotage continu (163-180)",
+      start: 163,
+      items: [
+        "Eviter les pages satellites sans valeur.",
+        "Eviter le contenu duplique massif.",
+        "Bannir texte cache et cloaking.",
+        "Eviter achats de liens toxiques.",
+        "Eviter automatisation aveugle du contenu.",
+        "Mettre en place un process editorial qualite.",
+        "Definir roles SEO clairs dans l'equipe.",
+        "Prioriser backlog selon impact business.",
+        "Executer des sprints SEO courts.",
+        "Suivre positions sur requetes strategiques.",
+        "Suivre CTR des requetes business.",
+        "Suivre trafic organique qualifie.",
+        "Suivre leads organiques et MQL/SQL.",
+        "Suivre conversion par template de page.",
+        "Suivre revenu attribuable au SEO.",
+        "Reprioriser mensuellement selon les donnees.",
+        "Documenter les tests SEO et CRO.",
+        "Installer une boucle d'amelioration continue.",
+      ],
+    },
+  ];
+
+  return (
+    <div className="prose-content">
+      <p className="lead">
+        Le vrai SEO en 2026 ne se resume plus a placer des mots-cles. Au Maroc, les
+        entreprises qui dominent Google combinent pertinence, confiance, performance technique
+        et logique business. Ce guide transforme les 180 facteurs en plan d'action executif.
+      </p>
+      <p>
+        L'objectif n'est pas d'empiler des astuces. L'objectif est de construire un systeme SEO
+        qui ranke durablement et convertit en leads qualifies.
+      </p>
+
+      <h2>Comment lire ce guide</h2>
+      <ul>
+        <li><strong>Priorite A:</strong> contenu utile, architecture, technique, conversion.</li>
+        <li><strong>Priorite B:</strong> autorite, SEO local, schema et GEO.</li>
+        <li><strong>Priorite C:</strong> gouvernance, automatisation intelligente, scale.</li>
+      </ul>
+
+      <figure className="my-8 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <Image
+          src="/images/blog/seo-maroc-180-facteurs-dashboard.jpg"
+          alt="Tableau de bord SEO Maroc 2026 avec indicateurs de croissance organique et conversion"
+          width={1280}
+          height={720}
+          className="h-auto w-full"
+          sizes="(max-width: 1024px) 100vw, 880px"
+        />
+        <figcaption className="px-4 py-3 text-sm text-slate-600">
+          SEO Maroc haute performance: aligner visibilite, vitesse et conversion sur les pages business.
+        </figcaption>
+      </figure>
+
+      {sections.map((section) => (
+        <section key={section.title} className="my-8">
+          <h2>{section.title}</h2>
+          <ol start={section.start} className="list-decimal pl-6 space-y-2">
+            {section.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ol>
+          {section.start === 55 && (
+            <figure className="my-8 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+              <Image
+                src="/images/blog/seo-maroc-eeat-expert.jpg"
+                alt="Expert SEO au Maroc en analyse E-E-A-T, contenu utile et facteurs de classement Google"
+                width={1280}
+                height={720}
+                className="h-auto w-full"
+                loading="lazy"
+                sizes="(max-width: 1024px) 100vw, 880px"
+              />
+              <figcaption className="px-4 py-3 text-sm text-slate-600">
+                E-E-A-T en pratique: expertise visible, preuves reelles et contenu oriente decision.
+              </figcaption>
+            </figure>
+          )}
+          {section.start === 127 && (
+            <figure className="my-8 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+              <Image
+                src="/images/blog/seo-maroc-social-proof-client.jpg"
+                alt="Illustration de collaboration client agence SEO Maroc pour strategie d'acquisition organique"
+                width={1280}
+                height={720}
+                className="h-auto w-full"
+                loading="lazy"
+                sizes="(max-width: 1024px) 100vw, 880px"
+              />
+              <figcaption className="px-4 py-3 text-sm text-slate-600">
+                Autorite et confiance: netlinking pertinent, preuve sociale et execution continue.
+              </figcaption>
+            </figure>
+          )}
+        </section>
+      ))}
+
+      <h2>Matrice de priorite</h2>
+      <p>
+        <strong>0-30 jours:</strong> piliers 2, 3, 4, 5 et 6. Ce sont les leviers qui changent le
+        plus vite la trajectoire SEO et conversion.
+      </p>
+      <p>
+        <strong>30-90 jours:</strong> piliers 7, 8 et 9 pour renforcer entites, autorite et presence
+        locale marocaine.
+      </p>
+      <p>
+        <strong>90+ jours:</strong> pilier 10 pour industrialiser execution, mesure et optimisation.
+      </p>
+
+      <h2>FAQ - SEO Maroc 2026</h2>
+      <div className="space-y-5 my-6">
+        {[
+          {
+            q: "Les 180 facteurs ont-ils tous le meme poids ?",
+            a: "Non. Une minorite de facteurs structurants genere la majorite des resultats. C'est pour cela que la priorisation est cruciale.",
+          },
+          {
+            q: "Le SEO local est-il indispensable au Maroc ?",
+            a: "Oui pour les entreprises de service. Le local SEO permet de capter une demande transactionnelle avec intention forte.",
+          },
+          {
+            q: "Le GEO remplace-t-il le SEO classique ?",
+            a: "Non. Le GEO complete le SEO pour les moteurs de reponse IA. Les fondamentaux techniques et editoriaux restent non negociables.",
+          },
+          {
+            q: "Combien de temps pour des resultats stables ?",
+            a: "Les premiers signaux apparaissent souvent entre 6 et 12 semaines. Une dynamique solide se construit sur 3 a 6 mois selon le niveau de concurrence.",
+          },
+          {
+            q: "Quel est le levier le plus sous-estime ?",
+            a: "Le trio contenu utile, maillage interne et optimisation conversion des pages SEO. Beaucoup de sites travaillent la visibilite sans travailler la transformation.",
+          },
+        ].map(({ q, a }) => (
+          <div key={q} className="bg-gray-50 rounded-xl p-5 border border-gray-200">
+            <h3 className="font-semibold text-dark mb-2 text-base">{q}</h3>
+            <p className="text-gray-600 text-sm leading-relaxed">{a}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2>Conclusion</h2>
+      <p>
+        Le SEO gagnant au Maroc en 2026 est un systeme: utile, rapide, credible, localise et
+        orienté conversion. Si vous appliquez ces 180 facteurs dans le bon ordre, vous ne faites
+        pas seulement du referencement, vous construisez un canal d'acquisition rentable.
+      </p>
+      <p>
+        Pour passer a l'execution, consultez notre <Link href="/agence-seo-rabat">service SEO</Link>,
+        puis demandez une roadmap via la <Link href="/contact">page contact</Link>.
+      </p>
+    </div>
+  );
+}
+
 // ─── Content Router ────────────────────────────────────────────────────────────
 
 function ArticleContent({ slug }: { slug: string }) {
@@ -646,6 +1203,10 @@ function ArticleContent({ slug }: { slug: string }) {
       return <SaasVsSurMesureContent />;
     case "seo-local-rabat-2026":
       return <SeoLocalRabatContent />;
+    case "geo-maroc-2026":
+      return <GeoMarocContent />;
+    case "seo-maroc-180-facteurs-2026":
+      return <SeoMaroc180FacteursContent />;
     default:
       return null;
   }
