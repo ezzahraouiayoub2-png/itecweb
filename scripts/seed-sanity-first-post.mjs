@@ -20,7 +20,7 @@ loadEnvFile(path.join(process.cwd(), ".env.local"));
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
-const token = process.env.SANITY_API_READ_TOKEN;
+const token = process.env.SANITY_API_WRITE_TOKEN || process.env.SANITY_API_READ_TOKEN;
 
 if (!projectId) {
   console.error("Missing NEXT_PUBLIC_SANITY_PROJECT_ID in .env.local");
@@ -28,8 +28,8 @@ if (!projectId) {
 }
 
 if (!token) {
-  console.error("Missing SANITY_API_READ_TOKEN in .env.local");
-  console.error("Create a token in Sanity Manage > API > Tokens (Editor or Write permission).");
+  console.error("Missing SANITY_API_WRITE_TOKEN or SANITY_API_READ_TOKEN in .env.local");
+  console.error("Create a token in Sanity Manage > API > Tokens with Editor or Write permission.");
   process.exit(1);
 }
 
@@ -42,7 +42,6 @@ const client = createClient({
 });
 
 const authorId = "author-ezzahraoui-ayoub";
-const categoryId = "category-seo-marketing";
 const postId = "post-seo-maroc-180-facteurs-2026";
 
 const authorDoc = {
@@ -54,12 +53,32 @@ const authorDoc = {
   bio: "Fondateur de I TEC WEB. Expert en SEO, GEO et systemes de croissance digitale au Maroc.",
 };
 
-const categoryDoc = {
-  _id: categoryId,
-  _type: "category",
-  title: "SEO & Marketing",
-  slug: { _type: "slug", current: "seo-marketing" },
-};
+const categoryDocs = [
+  {
+    _id: "category-seo-marketing",
+    _type: "category",
+    title: "SEO & Marketing",
+    slug: { _type: "slug", current: "seo-marketing" },
+  },
+  {
+    _id: "category-growth-local",
+    _type: "category",
+    title: "Growth Local",
+    slug: { _type: "slug", current: "growth-local" },
+  },
+  {
+    _id: "category-saas-produit",
+    _type: "category",
+    title: "SaaS & Produit",
+    slug: { _type: "slug", current: "saas-produit" },
+  },
+  {
+    _id: "category-cas-clients",
+    _type: "category",
+    title: "Cas clients",
+    slug: { _type: "slug", current: "cas-clients" },
+  },
+];
 
 function block(key, text, style = "normal") {
   return {
@@ -111,12 +130,20 @@ const postDoc = {
     },
   ],
   author: { _type: "reference", _ref: authorId },
-  category: { _type: "reference", _ref: categoryId },
+  category: { _type: "reference", _ref: "category-seo-marketing" },
   tags: ["seo maroc", "facteurs classement google", "geo maroc", "seo local rabat"],
   readingTime: 18,
   featured: true,
   publishedAt: new Date().toISOString(),
   updatedAt: new Date().toISOString(),
+  cta: {
+    title: "Besoin d'une roadmap SEO adaptee a votre marche ?",
+    text: "Nous construisons des plans SEO, GEO et CRO qui transforment le trafic en pipeline commercial mesurable.",
+    primaryLabel: "Demander un audit",
+    primaryHref: "/contact",
+    secondaryLabel: "Voir nos realisations",
+    secondaryHref: "/realisations",
+  },
   seo: {
     metaTitle: "SEO Maroc 2026 : 180 facteurs Google | I TEC WEB",
     metaDescription:
@@ -128,10 +155,18 @@ const postDoc = {
 
 async function run() {
   await client.createOrReplace(authorDoc);
-  await client.createOrReplace(categoryDoc);
+  for (const categoryDoc of categoryDocs) {
+    await client.createOrReplace(categoryDoc);
+  }
   await client.createOrReplace(postDoc);
 
   console.log("Seed completed.");
+  console.log("Author:", authorDoc.name);
+  console.log(
+    "Categories:",
+    categoryDocs.map((item) => item.title).join(", "),
+  );
+  console.log("Starter post:", postDoc.title);
   console.log("Open Studio:", `https://${projectId}.sanity.studio`);
   console.log("Or local:", "http://localhost:3000/studio");
 }
