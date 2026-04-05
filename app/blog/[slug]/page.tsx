@@ -3,7 +3,16 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
-import { ArrowRight, ArrowLeft, Clock, Calendar, User, Tag } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowLeft,
+  BadgeCheck,
+  Calendar,
+  Clock,
+  MessageCircle,
+  Tag,
+  User,
+} from "lucide-react";
 import Breadcrumb from "@/components/seo/Breadcrumb";
 import SchemaOrg from "@/components/seo/SchemaOrg";
 import {
@@ -1436,6 +1445,11 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
   });
 
   const faqItems = post.faq?.filter((item) => item.question && item.answer) || [];
+  const articleSignals = [
+    "Contenu ecrit pour aider a arbitrer, pas seulement pour generer du trafic.",
+    "Liens utiles vers les offres et cas clients associes au sujet.",
+    "Lecture orientee action, avec contexte, methode et prochaine etape.",
+  ];
 
   return (
     <div className="min-h-screen bg-light">
@@ -1443,64 +1457,96 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
       <SchemaOrg schema={breadcrumbSchema(breadcrumbItems)} />
       {faqItems.length > 0 && <SchemaOrg schema={faqSchema(faqItems)} />}
 
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-dark via-[#0B1220] to-[#111827] py-14 md:py-20">
-        <div className="container-max max-w-4xl">
+      <section className="relative overflow-hidden bg-gradient-to-br from-dark via-[#0B1220] to-[#111827] py-16 md:py-24">
+        <div
+          className="absolute -top-40 left-1/2 h-[560px] w-[560px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(31,62,255,0.3)_0%,transparent_70%)]"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute right-[-90px] top-20 h-[340px] w-[340px] rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.14)_0%,transparent_72%)]"
+          aria-hidden="true"
+        />
+
+        <div className="container-max relative">
           <Breadcrumb
             items={[
               { name: "Blog", url: "https://itecweb.net/blog" },
               { name: post.category, url: "https://itecweb.net/blog" },
             ]}
           />
-          <div className="mt-6">
-            <span className="section-label mb-6 inline-flex">
-              <span className="w-6 h-px bg-primary inline-block" aria-hidden="true" />
-              {post.category}
-            </span>
-            <h1 className="font-heading text-2xl md:text-4xl font-bold text-white mb-5 leading-tight">
-              {post.h1}
-            </h1>
-            <p className="text-gray-300 text-lg mb-6 leading-relaxed">
-              {post.excerpt}
-            </p>
-            <div className="flex flex-wrap items-center gap-5 text-sm text-gray-400">
-              <span className="flex items-center gap-1.5">
-                <User className="w-4 h-4" />
-                {post.author}
+
+          <div className="mt-8 grid gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:items-end">
+            <div className="max-w-4xl">
+              <span className="section-label mb-6 inline-flex text-white/70">
+                <span className="w-6 h-px bg-primary inline-block" aria-hidden="true" />
+                Insight editorial
               </span>
-              <span className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4" />
-                {new Date(post.publishedAt).toLocaleDateString("fr-MA", {
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                })}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Clock className="w-4 h-4" />
-                {post.readingTime} min de lecture
-              </span>
-              {post.modifiedAt && (
-                <span className="text-gray-500 text-xs">
-                  Mis à jour le{" "}
-                  {new Date(post.modifiedAt).toLocaleDateString("fr-MA", {
+              <div className="mb-5">
+                <span className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-white/85">
+                  {post.category}
+                </span>
+              </div>
+              <h1 className="font-heading text-3xl font-black text-white md:text-5xl lg:text-6xl mb-5 leading-[1.05]">
+                {post.h1}
+              </h1>
+              <p className="max-w-3xl text-lg leading-relaxed text-gray-300 md:text-xl">
+                {post.excerpt}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-5 text-sm text-gray-400">
+                <span className="flex items-center gap-1.5">
+                  <User className="w-4 h-4" />
+                  {post.author}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Calendar className="w-4 h-4" />
+                  {new Date(post.publishedAt).toLocaleDateString("fr-MA", {
                     day: "numeric",
                     month: "long",
                     year: "numeric",
                   })}
                 </span>
-              )}
+                <span className="flex items-center gap-1.5">
+                  <Clock className="w-4 h-4" />
+                  {post.readingTime} min de lecture
+                </span>
+                {post.modifiedAt && (
+                  <span className="text-gray-500 text-xs">
+                    Mis a jour le{" "}
+                    {new Date(post.modifiedAt).toLocaleDateString("fr-MA", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    })}
+                  </span>
+                )}
+              </div>
             </div>
+
+            <aside className="rounded-[1.85rem] border border-white/10 bg-white/[0.05] p-6 shadow-[0_34px_70px_-46px_rgba(7,12,20,0.92)]">
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-slate-400">
+                Pourquoi lire cet article
+              </p>
+              <div className="mt-5 space-y-3">
+                {articleSignals.map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-start gap-3 rounded-2xl border border-white/10 bg-dark/35 px-4 py-4"
+                  >
+                    <BadgeCheck className="mt-0.5 h-4 w-4 flex-shrink-0 text-accent" aria-hidden="true" />
+                    <p className="text-sm leading-relaxed text-slate-300">{item}</p>
+                  </div>
+                ))}
+              </div>
+            </aside>
           </div>
         </div>
       </section>
 
-      {/* Content */}
       <section className="py-12">
         <div className="container-max lg:flex lg:gap-12">
-          {/* Article */}
-          <article className="lg:flex-1 min-w-0">
-            <div className="card p-6 md:p-10 article-body">
+          <article className="min-w-0 lg:flex-1">
+            <div className="rounded-[1.9rem] border border-slate-200/80 bg-white p-6 shadow-[0_24px_54px_-38px_rgba(15,23,42,0.18)] md:p-10 lg:p-12">
               {post.source === "sanity" && post.body ? (
                 <SanityArticleContent
                   body={post.body}
@@ -1512,7 +1558,6 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
               )}
             </div>
 
-            {/* Tags */}
             <div className="mt-6 flex flex-wrap gap-2 items-center">
               <Tag className="w-4 h-4 text-slate-400" />
               {post.tags.map((tag) => (
@@ -1525,7 +1570,6 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
               ))}
             </div>
 
-            {/* Back to blog */}
             <div className="mt-8">
               <Link
                 href="/blog"
@@ -1536,26 +1580,39 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
             </div>
           </article>
 
-          {/* Sidebar */}
-          <aside className="lg:w-72 mt-8 lg:mt-0 space-y-6">
-            {/* CTA */}
-            <div className="bg-gradient-to-br from-primary-700 via-primary-700 to-accent-600 rounded-2xl p-6 text-white shadow-[0_22px_50px_-32px_rgba(37,99,235,0.7)]">
-              <h3 className="font-heading font-bold text-lg mb-2">
-                Besoin d&apos;un devis ?
-              </h3>
-              <p className="text-primary-100 text-sm mb-4">
-                Obtenez une estimation gratuite pour votre projet sous 24h.
+          <aside className="mt-8 space-y-6 lg:mt-0 lg:w-80">
+            <div className="rounded-[1.8rem] border border-slate-200/80 bg-white p-6 shadow-[0_20px_40px_-32px_rgba(15,23,42,0.14)]">
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-slate-400">
+                Contact rapide
               </p>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-1.5 bg-white text-primary font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-light transition-all w-full justify-center"
-              >
-                Devis gratuit <ArrowRight className="w-4 h-4" />
-              </Link>
+              <h3 className="mt-3 font-heading text-2xl font-bold text-dark">
+                Vous voulez appliquer ce cadre a votre business ?
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                Nous pouvons transformer ce sujet en roadmap concrete adaptee a votre acquisition,
+                vos pages et votre niveau de maturite.
+              </p>
+              <div className="mt-5 flex flex-col gap-3">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-semibold text-white transition-colors hover:bg-primary-700"
+                >
+                  Demander un audit
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a
+                  href="https://wa.me/212660454557?text=Bonjour%20I%20TEC%20WEB%2C%20je%20souhaite%20un%20audit%20strategique."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-5 py-3 font-semibold text-slate-700 transition-colors hover:border-primary/35 hover:text-primary"
+                >
+                  Parler sur WhatsApp
+                  <MessageCircle className="w-4 h-4" />
+                </a>
+              </div>
             </div>
 
-            {/* Related posts */}
-            <div className="card p-5">
+            <div className="rounded-[1.8rem] border border-slate-200/80 bg-white p-5 shadow-[0_20px_40px_-32px_rgba(15,23,42,0.14)]">
               <h3 className="font-heading font-bold text-dark text-base mb-4">
                 Articles similaires
               </h3>
@@ -1564,15 +1621,15 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                   <Link
                     key={related.slug}
                     href={`/blog/${related.slug}`}
-                    className="block group"
+                    className="block rounded-2xl border border-slate-200/80 bg-slate-50 p-4 transition-colors hover:border-primary/25 hover:bg-white"
                   >
-                    <p className="text-[0.65rem] text-primary-600 font-semibold uppercase tracking-[0.25em] mb-1">
+                    <p className="text-[0.65rem] text-primary font-semibold uppercase tracking-[0.25em] mb-1">
                       {related.category}
                     </p>
-                    <p className="text-sm font-semibold text-dark group-hover:text-primary transition-colors leading-snug">
+                    <p className="text-sm font-semibold text-dark leading-snug transition-colors hover:text-primary">
                       {related.h1}
                     </p>
-                    <p className="text-xs text-gray-500 mt-1 flex items-center gap-1">
+                    <p className="text-xs text-gray-500 mt-2 flex items-center gap-1">
                       <Clock className="w-3 h-3" /> {related.readingTime} min
                     </p>
                   </Link>
@@ -1580,11 +1637,8 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
               </div>
             </div>
 
-            {/* Related Services */}
-            <div className="card p-5">
-              <h3 className="font-heading font-bold text-dark text-base mb-4">
-                Nos services
-              </h3>
+            <div className="rounded-[1.8rem] border border-slate-200/80 bg-white p-5 shadow-[0_20px_40px_-32px_rgba(15,23,42,0.14)]">
+              <h3 className="font-heading font-bold text-dark text-base mb-4">Nos services</h3>
               <ul className="space-y-2">
                 {relatedServices.map((s) => (
                   <li key={s.href}>
@@ -1603,32 +1657,33 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         </div>
       </section>
 
-      {/* CTA Banner */}
       <section className="bg-gradient-to-r from-dark via-[#0B1220] to-[#111827] py-14">
-        <div className="container-max max-w-4xl text-center">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold text-white mb-4">
-            Prêt à démarrer votre projet ?
-          </h2>
-          <p className="text-white/80 text-lg mb-8">
-            Contactez I TEC WEB pour un devis gratuit et personnalisé sous 24h.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 bg-white text-primary font-bold px-8 py-3.5 rounded-xl hover:bg-light transition-all shadow-lg"
-            >
-              Demander un devis <ArrowRight className="w-5 h-5" />
-            </Link>
-            <Link
-              href="/realisations"
-              className="inline-flex items-center gap-2 border-2 border-white text-white font-bold px-8 py-3.5 rounded-xl hover:bg-white/10 transition-all"
-            >
-              Voir nos réalisations
-            </Link>
+        <div className="container-max max-w-5xl">
+          <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 text-center md:p-10">
+            <h2 className="font-heading text-2xl md:text-3xl font-bold text-white mb-4">
+              Pret a transformer ces insights en execution concrete ?
+            </h2>
+            <p className="text-white/80 text-lg mb-8">
+              Contactez I TEC WEB pour un audit strategique, un plan d'action priorise et une
+              reponse claire sous 24h.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 bg-white text-primary font-bold px-8 py-3.5 rounded-xl hover:bg-light transition-all shadow-lg"
+              >
+                Demander un devis <ArrowRight className="w-5 h-5" />
+              </Link>
+              <Link
+                href="/realisations"
+                className="inline-flex items-center gap-2 border-2 border-white text-white font-bold px-8 py-3.5 rounded-xl hover:bg-white/10 transition-all"
+              >
+                Voir nos realisations
+              </Link>
+            </div>
           </div>
         </div>
       </section>
-
     </div>
   );
 }

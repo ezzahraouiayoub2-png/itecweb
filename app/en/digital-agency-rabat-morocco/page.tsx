@@ -3,11 +3,14 @@ import Link from "next/link";
 import {
   ArrowRight,
   BarChart3,
+  BadgeCheck,
   CheckCircle2,
   Gauge,
   LineChart,
+  Search,
   ShieldCheck,
   Target,
+  Workflow,
 } from "lucide-react";
 import SchemaOrg from "@/components/seo/SchemaOrg";
 import Breadcrumb from "@/components/seo/Breadcrumb";
@@ -53,6 +56,24 @@ const kpis = [
 
 const serviceBlocks = [
   {
+    title: "Acquisition",
+    desc: "SEO, local search, paid media and GEO aligned around commercial intent and revenue impact.",
+    icon: Search,
+  },
+  {
+    title: "Conversion",
+    desc: "Positioning, landing pages, design and proof systems built to turn traffic into serious opportunities.",
+    icon: Gauge,
+  },
+  {
+    title: "Systems",
+    desc: "Web platforms, SaaS and CRM systems that make growth operations clearer, faster and easier to scale.",
+    icon: Workflow,
+  },
+];
+
+const serviceCapabilities = [
+  {
     title: "High-performance websites",
     desc: "Conversion-focused websites with fast load times, clear messaging and SEO-ready architecture.",
     icon: Gauge,
@@ -82,6 +103,12 @@ const serviceBlocks = [
     desc: "Premium visual systems and UX patterns built to increase trust, authority and conversion rate.",
     icon: ShieldCheck,
   },
+];
+
+const proofSignals = [
+  "Clear positioning before execution starts.",
+  "Weekly delivery rhythm tied to business KPIs.",
+  "Founder-led strategic oversight on critical decisions.",
 ];
 
 const process = [
@@ -159,34 +186,53 @@ export default function DigitalAgencyRabatMoroccoPage() {
             ]}
           />
 
-          <div className="mt-8 max-w-5xl">
-            <span className="section-label mb-6 inline-flex text-white/70">
-              <span className="inline-block h-px w-6 bg-primary" aria-hidden="true" />
-              Rabat, Morocco
-            </span>
-            <h1 className="mb-6 font-heading text-4xl font-black leading-tight text-white md:text-6xl">
-              Digital Agency in Rabat, Morocco – Web Development, SaaS & Digital Marketing
-            </h1>
-            <p className="max-w-4xl text-lg leading-relaxed text-slate-300 md:text-xl">
-              We help Moroccan and international companies turn digital acquisition into measurable
-              growth with high-performance websites, scalable SaaS platforms, custom CRM systems,
-              and ROI-driven marketing execution.
-            </p>
+          <div className="mt-8 grid gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:items-end">
+            <div className="max-w-5xl">
+              <span className="section-label mb-6 inline-flex text-white/70">
+                <span className="inline-block h-px w-6 bg-primary" aria-hidden="true" />
+                Rabat, Morocco
+              </span>
+              <h1 className="mb-6 font-heading text-4xl font-black leading-tight text-white md:text-6xl">
+                A digital agency built for measurable growth, not vague digital activity.
+              </h1>
+              <p className="max-w-4xl text-lg leading-relaxed text-slate-300 md:text-xl">
+                We help Moroccan and international companies build clearer acquisition systems,
+                stronger conversion journeys and more reliable digital assets across websites, SaaS,
+                CRM and performance marketing.
+              </p>
 
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link href="/contact" className="btn-primary px-7 py-3.5">
-                Request a strategic audit
-              </Link>
-              <a
-                href="https://wa.me/212660454557?text=Hello%20I%20TEC%20WEB%2C%20I%20would%20like%20to%20discuss%20a%20digital%20project."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-7 py-3.5 font-semibold text-white/90 transition-colors hover:bg-white/10"
-              >
-                Chat on WhatsApp
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link href="/contact" className="btn-primary px-7 py-3.5">
+                  Request a strategic audit
+                </Link>
+                <a
+                  href="https://wa.me/212660454557?text=Hello%20I%20TEC%20WEB%2C%20I%20would%20like%20to%20discuss%20a%20digital%20project."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-7 py-3.5 font-semibold text-white/90 transition-colors hover:bg-white/10"
+                >
+                  Chat on WhatsApp
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
             </div>
+
+            <aside className="rounded-[1.85rem] border border-white/10 bg-white/[0.05] p-6 shadow-[0_34px_70px_-46px_rgba(7,12,20,0.92)]">
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-slate-400">
+                Why teams choose us
+              </p>
+              <div className="mt-5 space-y-3">
+                {proofSignals.map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-start gap-3 rounded-2xl border border-white/10 bg-dark/35 px-4 py-4"
+                  >
+                    <BadgeCheck className="mt-0.5 h-4 w-4 flex-shrink-0 text-accent" aria-hidden="true" />
+                    <p className="text-sm leading-relaxed text-slate-300">{item}</p>
+                  </div>
+                ))}
+              </div>
+            </aside>
           </div>
 
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -231,15 +277,44 @@ export default function DigitalAgencyRabatMoroccoPage() {
         <div className="container-max">
           <div className="mb-10 max-w-3xl">
             <h2 id="services-heading" className="font-heading text-3xl font-bold text-dark md:text-4xl">
-              What we deliver
+              We organize our work around three strategic pillars
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-muted">
-              Our services are designed as interconnected growth levers, not isolated tasks.
+              This structure helps clients understand the role of each service in a full growth
+              system.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {serviceBlocks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <article key={item.title} className="rounded-[1.8rem] border border-slate-200/80 bg-white p-7 shadow-[0_20px_45px_-34px_rgba(15,23,42,0.15)]">
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="mb-3 font-heading text-xl font-bold text-dark">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-muted">{item.desc}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+      <section className="section-padding bg-white" aria-labelledby="capabilities-heading">
+        <div className="container-max">
+          <div className="mb-10 max-w-3xl">
+            <h2 id="capabilities-heading" className="font-heading text-3xl font-bold text-dark md:text-4xl">
+              Core capabilities
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted">
+              Our delivery stack combines product execution, growth operations and premium digital
+              production.
             </p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {serviceBlocks.map((item) => {
+            {serviceCapabilities.map((item) => {
               const Icon = item.icon;
               return (
                 <article key={item.title} className="card">
@@ -255,7 +330,7 @@ export default function DigitalAgencyRabatMoroccoPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white" aria-labelledby="process-heading">
+      <section className="section-padding bg-surface" aria-labelledby="process-heading">
         <div className="container-max">
           <div className="mb-10 max-w-3xl">
             <h2 id="process-heading" className="font-heading text-3xl font-bold text-dark md:text-4xl">
@@ -277,20 +352,20 @@ export default function DigitalAgencyRabatMoroccoPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-surface" aria-labelledby="founder-heading">
+      <section className="section-padding bg-white" aria-labelledby="founder-heading">
         <div className="container-max max-w-4xl">
           <h2 id="founder-heading" className="mb-6 font-heading text-3xl font-bold text-dark md:text-4xl">
             Founder-led strategic accountability
           </h2>
           <p className="mb-5 leading-relaxed text-slate-600">
             I TEC WEB is led by Ezzahraoui Ayoub, a digital transformation specialist with more
-            than 10 years of experience in web engineering, SaaS product delivery and growth marketing.
-            Our founder remains directly involved in strategic direction and quality control to ensure
-            every engagement stays aligned with business impact.
+            than 10 years of experience in web engineering, SaaS product delivery and growth
+            marketing. Strategic direction and quality control stay close to the founder to keep
+            every engagement aligned with business outcomes.
           </p>
           <p className="mb-6 leading-relaxed text-slate-600">
-            If you are looking for a dependable digital partner in Morocco, we can help you define
-            the right execution priorities and move fast without sacrificing quality.
+            If you need a dependable digital partner in Morocco, we can help you define the right
+            priorities and move quickly without sacrificing quality.
           </p>
           <div className="flex flex-wrap gap-4">
             <Link href="/a-propos" className="btn-secondary">
@@ -301,7 +376,7 @@ export default function DigitalAgencyRabatMoroccoPage() {
             </Link>
           </div>
 
-          <div className="mt-8 rounded-2xl border border-slate-200/80 bg-white p-6">
+          <div className="mt-8 rounded-2xl border border-slate-200/80 bg-slate-50 p-6">
             <ul className="space-y-3">
               {[
                 "Clear scope, timeline and delivery ownership",
