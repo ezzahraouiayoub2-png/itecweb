@@ -15,7 +15,7 @@ export default function WhatsAppButton() {
       rel="noopener noreferrer"
       onClick={() => trackWhatsAppClick("floating_button")}
       aria-label="Contacter I TEC WEB sur WhatsApp"
-      className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-full shadow-[0_18px_45px_-20px_rgba(37,211,102,0.75)] transition-transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-green-300 bg-whatsapp"
+      className="fixed bottom-6 right-6 z-50 hidden h-14 w-14 items-center justify-center rounded-full bg-whatsapp shadow-[0_18px_45px_-20px_rgba(37,211,102,0.75)] transition-transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-green-300 lg:flex"
     >
       <span className="absolute inset-0 rounded-full animate-ping opacity-25 bg-whatsapp" aria-hidden="true" />
       <svg

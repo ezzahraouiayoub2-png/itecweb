@@ -75,10 +75,10 @@ function CTAButton({
 }
 
 export default function CTASection({
-  title = "Identifions les meilleures opportunités de croissance pour votre business.",
+  title = "Obtenez un audit gratuit et une lecture claire de vos meilleures opportunites de croissance.",
   subtitle =
-    "Échangeons 30 minutes. Notre expert analyse votre acquisition actuelle et vous présente une roadmap d'actions priorisées.",
-  primaryCTA = "Planifier un audit stratégique",
+    "Partagez votre contexte. Nous revenons sous 24h avec les priorites visibles, les quick wins et la meilleure suite logique pour votre acquisition.",
+  primaryCTA = "Obtenir mon audit gratuit",
   primaryCTAHref,
   secondaryCTA,
   secondaryCTAHref,
@@ -136,7 +136,7 @@ export default function CTASection({
 
         {showForm && (
           <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_30px_70px_-45px_rgba(15,23,42,0.65)]">
-            <p className="mb-4 text-sm text-slate-500">Demander un devis gratuit</p>
+            <p className="mb-4 text-sm text-slate-500">Obtenir mon audit gratuit</p>
             <ContactForm />
           </div>
         )}

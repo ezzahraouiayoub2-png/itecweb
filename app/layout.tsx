@@ -4,6 +4,7 @@ import { Inter, Syne } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import MobileStickyCTA from "@/components/ui/MobileStickyCTA";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import GoogleAnalyticsTracker from "@/components/analytics/GoogleAnalyticsTracker";
 import SchemaOrg from "@/components/seo/SchemaOrg";
@@ -98,10 +99,11 @@ export default function RootLayout({
           Aller au contenu principal
         </a>
         <Header />
-        <main id="main-content" tabIndex={-1}>
+        <main id="main-content" tabIndex={-1} className="pb-24 lg:pb-0">
           {children}
         </main>
         <Footer />
+        <MobileStickyCTA />
         <WhatsAppButton />
       </body>
     </html>

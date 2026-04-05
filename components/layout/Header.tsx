@@ -277,9 +277,9 @@ export default function Header() {
               <Link
                 href="/contact"
                 className="btn-primary min-h-[44px] rounded-full px-5 py-2.5 text-sm"
-                onClick={() => trackAuditClick("header", "Reserver un audit")}
+                onClick={() => trackAuditClick("header", "Obtenir mon audit gratuit")}
               >
-                Reserver un audit
+                Audit Gratuit
               </Link>
             </div>
 
